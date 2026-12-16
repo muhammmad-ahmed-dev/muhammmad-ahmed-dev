@@ -1,0 +1,47 @@
+name: cards
+
+# Redraws assets/*.svg from live GitHub data. Runs daily, on demand, and when the generator changes.
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Render cards
+        run: node scripts/build.mjs
+        env:
+          # add a PROFILE_TOKEN secret (classic PAT, read:user) to count private contributions too
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "cards are up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md scripts/data/snapshot.json
+          git commit -m "chore(cards): refresh from live data"
+          git push
