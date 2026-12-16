@@ -17,6 +17,8 @@ export function about({ data, content }) {
 
   body.push(
     `<line x1="${GX + 0.5}" y1="${top - 4}" x2="${GX + 0.5}" y2="${lastY - 4}" stroke="${T.ramp[2]}" stroke-width="2" class="trail"/>`,
+    // a pulse keeps travelling from HEAD down to the root commit
+    `<line x1="${GX + 0.5}" y1="${top - 4}" x2="${GX + 0.5}" y2="${lastY - 4}" stroke="${T.pink}" stroke-width="2" stroke-dasharray="18 ${len + 40}" class="flow"/>`,
   );
 
   const MAX = 88; // chars that fit between the graph and the date column
@@ -49,6 +51,8 @@ export function about({ data, content }) {
     `@keyframes trail{from{stroke-dashoffset:${len}}}`,
     `.row{animation:row .6s cubic-bezier(.2,.7,.2,1) backwards}`,
     `@keyframes row{from{opacity:0;transform:translateX(-10px)}}`,
+    `.flow{stroke-dashoffset:18;animation:flow 3.2s cubic-bezier(.5,0,.5,1) 1.6s infinite;opacity:0}`,
+    `@keyframes flow{0%{stroke-dashoffset:18;opacity:1}85%{opacity:1}100%{stroke-dashoffset:${-len};opacity:0}}`,
     `.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out 1.4s infinite}`,
     `@keyframes ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}`,
   ].join('\n');

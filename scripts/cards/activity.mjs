@@ -47,14 +47,21 @@ export function activity({ calendar, fetchedAt }) {
     body.push(`<text x="26" y="${GY + r * P + 8}" font-size="9" class="mute">${d}</text>`),
   );
 
+  // a scanner sweeps the year on a loop; each week column lifts as it passes
+  const LOOP = 6.5, SWEEP = 0.8, START = 0.4;
+  const dist = weeks.length * P + 24;
   const lastDate = days[days.length - 1].date;
+  let tw = 0;
   weeks.forEach((w, c) => {
     const cells = w.map((d) => {
-      const today = d.date === lastDate;
-      return `<rect x="${GX + c * P}" y="${GY + d.row * P}" width="${C}" height="${C}" rx="1.5" fill="${LEVELS[d.level] || LEVELS[0]}"${today ? ' class="today"' : ''}/>`;
+      const cls = d.date === lastDate ? 'today' : d.level > 0 ? 'on' : '';
+      const style = cls === 'on' ? ` style="animation-delay:${((tw++ * 0.37) % 2.8).toFixed(2)}s"` : '';
+      return `<rect x="${GX + c * P}" y="${GY + d.row * P}" width="${C}" height="${C}" rx="1.5" fill="${LEVELS[d.level] || LEVELS[0]}"${cls ? ` class="${cls}"` : ''}${style}/>`;
     });
-    body.push(`<g class="wk" style="animation-delay:${(0.15 + c * 0.016).toFixed(3)}s">${cells.join('')}</g>`);
+    const hit = START + ((c * P + 12) / dist) * SWEEP * LOOP;
+    body.push(`<g class="wk" style="animation-delay:${hit.toFixed(3)}s">${cells.join('')}</g>`);
   });
+  body.push(`<rect x="${GX - 24}" y="${GY - 3}" width="24" height="${7 * P + 4}" fill="url(#sweep)" class="sweep"/>`);
 
   // legend
   const ly = GY + 7 * P + 22;
@@ -68,6 +75,7 @@ export function activity({ calendar, fetchedAt }) {
   const fmtMonth = (m) => `${monthName(+m.slice(5, 7) - 1)} '${m.slice(2, 4)}`;
   body.push(
     `<text x="${RX}" y="${GY + 22}" font-size="30" class="red b in" style="animation-delay:.4s">${s.total.toLocaleString('en-US')}</text>`,
+    `<rect x="${RX + s.total.toLocaleString('en-US').length * 18 + 4}" y="${GY + 2}" width="9" height="20" fill="${T.red}" class="blink"/>`,
     `<text x="${RX}" y="${GY + 40}" font-size="10.5" class="dim">contributions</text>`,
     `<text x="${RX}" y="${GY + 53}" font-size="10.5" class="dim">in the last year</text>`,
   );
@@ -82,12 +90,17 @@ export function activity({ calendar, fetchedAt }) {
   });
 
   const css = [
-    `.wk{animation:wk .5s ease-out backwards}`,
-    `@keyframes wk{from{opacity:0;transform:translateY(5px)}}`,
-    `.today{animation:today 2s ease-in-out 1.6s infinite}`,
+    `.wk{animation:wk ${LOOP}s linear infinite}`,
+    `@keyframes wk{0%,7%,100%{transform:none;filter:none}2.5%{transform:translateY(-3px);filter:brightness(2.4)}}`,
+    `.sweep{opacity:0;animation:sweep ${LOOP}s linear ${START}s infinite}`,
+    `@keyframes sweep{0%{opacity:0;transform:translateX(0)}3%{opacity:1}${SWEEP * 100 - 3}%{opacity:1}${SWEEP * 100}%{opacity:0;transform:translateX(${dist}px)}100%{opacity:0;transform:translateX(${dist}px)}}`,
+    `.on{animation:on 2.8s ease-in-out infinite}`,
+    `@keyframes on{50%{opacity:.45}}`,
+    `.today{animation:today 2s ease-in-out infinite}`,
     `@keyframes today{50%{fill:${T.red}}}`,
   ].join('\n');
+  const defs = `<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${T.red}" stop-opacity="0"/><stop offset=".75" stop-color="${T.red}" stop-opacity=".45"/><stop offset="1" stop-color="${T.pink}" stop-opacity=".9"/></linearGradient>`;
 
-  return doc({ h: H, title: `${s.total} contributions in the last year, ${s.active} active days, best streak ${s.best} days`, css, body: body.join('\n') });
+  return doc({ h: H, defs, title: `${s.total} contributions in the last year, ${s.active} active days, best streak ${s.best} days`, css, body: body.join('\n') });
 }
 

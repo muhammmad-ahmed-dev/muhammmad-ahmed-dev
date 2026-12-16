@@ -10,6 +10,8 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#
 .blink{animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .dash{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}
+.nudge{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(4px)}}
+.trace{animation:trace 5s linear infinite}@keyframes trace{to{stroke-dashoffset:-644}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 
@@ -18,5 +20,6 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#
 <text x="58" y="30" font-size="14" class="b">All repos</text>
 <line x1="58" y1="36" x2="133.60000000000002" y2="36" stroke="#ff3b47" stroke-width="1.5" stroke-dasharray="3 3" class="dash"/>
 <text x="58" y="51" font-size="10.5" class="mute">15 public repos</text>
-<text x="252" y="37" text-anchor="end" font-size="15" class="dim">-&gt;</text>
+<rect x=".5" y=".5" width="271" height="63" rx="14" fill="none" stroke="#ff3b47" stroke-width="5" stroke-opacity="0.18" stroke-linecap="round" stroke-dasharray="58 264" class="trace" style="animation-delay:-2.60s"/><rect x=".5" y=".5" width="271" height="63" rx="14" fill="none" stroke="#ff3b47" stroke-width="1.6" stroke-opacity="0.95" stroke-linecap="round" stroke-dasharray="58 264" class="trace" style="animation-delay:-2.60s"/>
+<text x="252" y="37" text-anchor="end" font-size="15" class="red nudge">-&gt;</text>
 </svg>

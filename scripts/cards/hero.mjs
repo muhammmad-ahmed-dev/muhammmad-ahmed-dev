@@ -52,15 +52,22 @@ export function hero({ data, content, portrait }) {
     const tone = t < 0.16 ? 'n2' : t < 0.3 ? 'n3' : 'n1';
     const d = (0.35 + (c.col / name.cols) * 0.7 + R() * 0.35).toFixed(2);
     const fl = R() < 0.12;
-    const style = fl ? `animation-delay:${d}s,${(2.5 + R() * 4).toFixed(2)}s` : `animation-delay:${d}s`;
+    // a light wave runs through the letters left to right every 4.5s
+    const wave = (2 + c.col * 0.05 + c.row * 0.02).toFixed(2);
+    const style = fl
+      ? `animation-delay:${d}s,${wave}s,${(2.5 + R() * 4).toFixed(2)}s`
+      : `animation-delay:${d}s,${wave}s`;
     cells.push(`<rect x="${n1(NX + c.col * NP)}" y="${n1(NY + c.row * NP)}" width="${NC}" height="${NC}" class="nm ${tone}${fl ? ' fl' : ''}" style="${style}"/>`);
   }
   css.push(
     `.n1{fill:${T.ramp[5]}}.n2{fill:${T.ramp[6]}}.n3{fill:${T.ramp[4]}}`,
-    `.nm{animation:drop .55s cubic-bezier(.3,1.45,.5,1) backwards}`,
-    `.fl{animation:drop .55s cubic-bezier(.3,1.45,.5,1) backwards,flick 4.2s linear infinite}`,
+    `.nm{animation:drop .55s cubic-bezier(.3,1.45,.5,1) backwards,shine 4.5s ease-in-out infinite}`,
+    `.fl{animation:drop .55s cubic-bezier(.3,1.45,.5,1) backwards,shine 4.5s ease-in-out infinite,flick 4.2s linear infinite}`,
     `@keyframes drop{from{opacity:0;transform:translateY(-22px)}}`,
+    `@keyframes shine{0%,14%,100%{}6%{fill:#ffd2d4}}`,
     `@keyframes flick{0%,44%,52%,100%{opacity:1}48%{opacity:.15}}`,
+    `.pt{animation:glitch 7s steps(1) 3s infinite}`,
+    `@keyframes glitch{0%,90%,100%{transform:none}91%{transform:translateX(5px)}92.5%{transform:translateX(-4px)}94%{transform:translate(2px,1px)}}`,
   );
   const firstX = [...content.hero.first].map((_, i) => NX + i * 13.5).join(' ');
   body.push(

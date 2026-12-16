@@ -15,5 +15,6 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#
 
 <rect x=".5" y=".5" width="839" height="65" rx="14" fill="#0a0a0c" stroke="#1e1e24"/>
 <text x="26" y="30" font-size="12.5"><tspan class="red b">ahmed@islamabad</tspan><tspan class="mute">:</tspan><tspan class="blue">~</tspan><tspan class="mute">$ </tspan>exit 0</text>
+<rect x="217.5" y="20" width="7" height="13" fill="#ff3b47" class="blink"/>
 <text x="26" y="50" font-size="10.5" class="mute">// every card above is drawn from live GitHub data by a zero-dependency node script and redrawn daily by GitHub Actions</text>
 </svg>

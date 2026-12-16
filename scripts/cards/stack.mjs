@@ -1,7 +1,7 @@
 // stack: ls ~/stack, one row per folder, brand icons on dark tiles.
 import { doc, label, esc, icon, onDark, n1, T } from '../lib/svg.mjs';
 
-const TILE = 44, PITCH = 86, X0 = 132, ROW = 80, TOP = 60;
+const TILE = 44, PITCH = 86, X0 = 132, ROW = 80, TOP = 60, SCAN = 6;
 
 // marks simple-icons doesn't carry
 const custom = {
@@ -15,6 +15,7 @@ const custom = {
 export function stack({ content, icons }) {
   const H = TOP + content.stack.length * ROW + 6;
   const body = [label(26, 36, 'stack', 'ls ~/stack/*')];
+  const total = content.stack.reduce((s, r) => s + r.items.length, 0);
   let k = 0;
   content.stack.forEach((row, r) => {
     const y = TOP + r * ROW;
@@ -27,14 +28,17 @@ export function stack({ content, icons }) {
         : icon(icons[id].path, x + 11, y + 11, 22, onDark(icons[id].hex));
       body.push(
         `<g class="tile" style="animation-delay:${delay}s">` +
-          `<rect x="${x}" y="${y}" width="${TILE}" height="${TILE}" rx="9" fill="${T.tile}" stroke="${T.line}"/>${mark}` +
+          `<rect x="${x}" y="${y}" width="${TILE}" height="${TILE}" rx="9" fill="${T.tile}" stroke="${T.line}" class="fr" style="animation-delay:${(1 + (k - 1) * (SCAN / total)).toFixed(2)}s"/>${mark}` +
           `<text x="${n1(x + TILE / 2)}" y="${y + TILE + 16}" text-anchor="middle" font-size="10.5" class="dim">${esc(content.stackLabels[id])}</text></g>`,
       );
     });
   });
+  // a highlight walks across the tiles in ls order, forever
   const css = [
     `.tile{animation:tile .5s cubic-bezier(.3,1.4,.5,1) backwards}`,
     `@keyframes tile{from{opacity:0;transform:translateY(10px)}}`,
+    `.fr{animation:fr ${SCAN}s ease-out infinite}`,
+    `@keyframes fr{0%{stroke:${T.red};fill:#2a0c10}${(100 * 2.2 / SCAN).toFixed(1)}%,100%{stroke:${T.line};fill:${T.tile}}}`,
   ].join('\n');
   const names = content.stack.flatMap((r) => r.items.map((i) => content.stackLabels[i])).join(', ');
   return doc({ h: H, title: `stack: ${names}`, css, body: body.join('\n') });

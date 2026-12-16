@@ -45,13 +45,19 @@ export function stats({ data, content, calendar }) {
     }
     const top = BASE - n * (BH + BG);
     body.push(
-      `<text x="${x + BW / 2}" y="${top - 8}" text-anchor="middle" font-size="14" class="b in" style="animation-delay:${(0.3 + i * 0.12 + n * 0.035).toFixed(2)}s">${b.v.toLocaleString('en-US')}</text>`,
+      `<text x="${x + BW / 2}" y="${top - 8}" text-anchor="middle" font-size="14" class="b val" style="animation-delay:${(0.3 + i * 0.12 + n * 0.035).toFixed(2)}s">${b.v.toLocaleString('en-US')}</text>`,
       `<text x="${x + BW / 2}" y="${BASE + 18}" text-anchor="middle" font-size="10.5" class="dim">${b.k}</text>`,
     );
     if (b.sub) body.push(`<text x="${x + BW / 2}" y="${BASE + 32}" text-anchor="middle" font-size="9.5" class="mute">${b.sub}</text>`);
   });
   body.push(`<line x1="${X0 - 6}" y1="${BASE + 0.5}" x2="${X0 + 5 * BW + 4 * GAP + 6}" y2="${BASE + 0.5}" stroke="${T.line}"/>`);
-  css.push(`.blk{animation:blk .35s ease-out backwards}`, `@keyframes blk{from{opacity:0;transform:translateY(4px)}}`);
+  // bars build up block by block, hold, clear, and build again (7s loop)
+  css.push(
+    `.blk{animation:blk 7s ease-out infinite backwards}`,
+    `@keyframes blk{0%{opacity:0;transform:translateY(5px)}5%{opacity:1;transform:none}84%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-3px)}}`,
+    `.val{animation:val 7s ease-out infinite backwards}`,
+    `@keyframes val{0%{opacity:0;transform:translateY(4px)}5%{opacity:1;transform:none}84%{opacity:1}90%,100%{opacity:0}}`,
+  );
 
   // languages
   const LX = 432;
@@ -62,10 +68,11 @@ export function stats({ data, content, calendar }) {
   shares.forEach((l) => {
     for (let c = 0; c < l.cells; c++, idx++) {
       const col = idx % 10, row = Math.floor(idx / 10);
-      body.push(`<rect x="${WX + col * CP}" y="${WY + row * CP}" width="${CS}" height="${CS}" rx="2" fill="${l.color}" class="wf" style="animation-delay:${(0.3 + idx * 0.012).toFixed(3)}s"/>`);
+      body.push(`<rect x="${WX + col * CP}" y="${WY + row * CP}" width="${CS}" height="${CS}" rx="2" fill="${l.color}" class="wf" style="animation-delay:${(0.2 + (col + row) * 0.07).toFixed(2)}s"/>`);
     }
   });
-  css.push(`.wf{animation:wf .4s ease-out backwards}`, `@keyframes wf{from{opacity:0}}`);
+  // a diagonal shimmer keeps passing over the waffle
+  css.push(`.wf{animation:wf 4.5s ease-in-out infinite}`, `@keyframes wf{0%,26%,100%{opacity:1}11%{opacity:.22}}`);
   const KX = WX + 10 * CP + 22;
   shares.forEach((l, i) => {
     const y = WY + 11 + i * 19.5;
