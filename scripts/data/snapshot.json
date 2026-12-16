@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-16T22:31:55.045Z",
+ "fetchedAt": "2026-12-16T22:37:57.168Z",
  "user": {
   "login": "muhammmad-ahmed-dev",
   "name": "Muhammad Ahmed",
@@ -8,13 +8,40 @@
  },
  "repos": [
   {
-   "name": "BlazorLabAutoGenerator",
+   "name": "muhammmad-ahmed-dev",
+   "stars": 1,
+   "forks": 0,
+   "language": "JavaScript",
+   "description": null,
+   "homepage": null,
+   "pushedAt": "2026-12-16T22:37:46Z"
+  },
+  {
+   "name": "Cipher_Hall",
+   "stars": 1,
+   "forks": 0,
+   "language": "JavaScript",
+   "description": "CipherHall.com offers free, hands-on cybersecurity and ethical hacking courses. Learn penetration testing, malware analysis, cloud security, digital forensics and more up to 96 courses with browser based labs designed by industry experts.",
+   "homepage": null,
+   "pushedAt": "2026-12-16T20:12:34Z"
+  },
+  {
+   "name": "Full-stack-lab1-",
    "stars": 0,
    "forks": 0,
-   "language": "C#",
-   "description": "An offline C# Blazor project generator that reads lab/exam prompts and generates ready-to-run Blazor apps with CRUD, validation, authentication, RBAC, ADO.NET, EF Core, SQLite, SQL Server, API services, and reusable components.",
+   "language": "JavaScript",
+   "description": null,
    "homepage": null,
-   "pushedAt": "2026-06-07T17:17:49Z"
+   "pushedAt": "2026-10-12T14:55:09Z"
+  },
+  {
+   "name": "elevate-ui",
+   "stars": 0,
+   "forks": 0,
+   "language": "TypeScript",
+   "description": "Elevate — Closed-loop visual feedback, regression-aware code mutation, and multi-pass UI refinement engine for AI coding agents.",
+   "homepage": null,
+   "pushedAt": "2026-08-29T18:18:01Z"
   },
   {
    "name": "cerberus",
@@ -26,13 +53,49 @@
    "pushedAt": "2026-08-07T14:16:19Z"
   },
   {
-   "name": "Cipher_Hall",
-   "stars": 1,
+   "name": "portfolio",
+   "stars": 0,
    "forks": 0,
    "language": "JavaScript",
-   "description": "CipherHall.com offers free, hands-on cybersecurity and ethical hacking courses. Learn penetration testing, malware analysis, cloud security, digital forensics and more up to 96 courses with browser based labs designed by industry experts.",
+   "description": null,
    "homepage": null,
-   "pushedAt": "2026-12-16T20:12:34Z"
+   "pushedAt": "2026-08-02T14:55:27Z"
+  },
+  {
+   "name": "MasmGen-LabMaster",
+   "stars": 0,
+   "forks": 0,
+   "language": "C#",
+   "description": "Offline .NET 10 MASM/Irvine32/Irvine64 lab generator that converts conversational English prompts into ready-to-compile .asm files for university assembly language labs.",
+   "homepage": null,
+   "pushedAt": "2026-07-01T10:18:37Z"
+  },
+  {
+   "name": "BlazorLabAutoGenerator",
+   "stars": 0,
+   "forks": 0,
+   "language": "C#",
+   "description": "An offline C# Blazor project generator that reads lab/exam prompts and generates ready-to-run Blazor apps with CRUD, validation, authentication, RBAC, ADO.NET, EF Core, SQLite, SQL Server, API services, and reusable components.",
+   "homepage": null,
+   "pushedAt": "2026-06-07T17:17:49Z"
+  },
+  {
+   "name": "NanoOS-v3",
+   "stars": 8,
+   "forks": 0,
+   "language": "Assembly",
+   "description": "NanoOS v3.0 is an educational, bare-metal 32-bit operating system built completely from scratch using NASM x86 Assembly. Features a cooperative multitasking kernel, hardware drivers, shell parser, graphical file browser, and retro games.",
+   "homepage": null,
+   "pushedAt": "2026-06-02T20:45:01Z"
+  },
+  {
+   "name": "ratekaropk",
+   "stars": 7,
+   "forks": 0,
+   "language": "TypeScript",
+   "description": "🇵🇰 Pakistan's first freelancer rate intelligence tool. Get benchmarked market rates for 45+ skills, calculate FBR taxes with PSEB exemptions, and generate AI-powered client proposals using Next.js 14, Tailwind CSS, Supabase, and OpenAI.",
+   "homepage": "https://ratekaropk.vercel.app",
+   "pushedAt": "2026-05-30T20:34:32Z"
   },
   {
    "name": "DevScopeAI",
@@ -53,51 +116,6 @@
    "pushedAt": "2026-01-28T10:38:10Z"
   },
   {
-   "name": "elevate-ui",
-   "stars": 0,
-   "forks": 0,
-   "language": "TypeScript",
-   "description": "Elevate — Closed-loop visual feedback, regression-aware code mutation, and multi-pass UI refinement engine for AI coding agents.",
-   "homepage": null,
-   "pushedAt": "2026-08-29T18:18:01Z"
-  },
-  {
-   "name": "Full-stack-lab1-",
-   "stars": 0,
-   "forks": 0,
-   "language": "JavaScript",
-   "description": null,
-   "homepage": null,
-   "pushedAt": "2026-10-12T14:55:09Z"
-  },
-  {
-   "name": "MasmGen-LabMaster",
-   "stars": 0,
-   "forks": 0,
-   "language": "C#",
-   "description": "Offline .NET 10 MASM/Irvine32/Irvine64 lab generator that converts conversational English prompts into ready-to-compile .asm files for university assembly language labs.",
-   "homepage": null,
-   "pushedAt": "2026-07-01T10:18:37Z"
-  },
-  {
-   "name": "muhammmad-ahmed-dev",
-   "stars": 1,
-   "forks": 0,
-   "language": null,
-   "description": null,
-   "homepage": null,
-   "pushedAt": "2026-12-16T11:36:28Z"
-  },
-  {
-   "name": "NanoOS-v3",
-   "stars": 8,
-   "forks": 0,
-   "language": "Assembly",
-   "description": "NanoOS v3.0 is an educational, bare-metal 32-bit operating system built completely from scratch using NASM x86 Assembly. Features a cooperative multitasking kernel, hardware drivers, shell parser, graphical file browser, and retro games.",
-   "homepage": null,
-   "pushedAt": "2026-06-02T20:45:01Z"
-  },
-  {
    "name": "pathfinding-game",
    "stars": 8,
    "forks": 0,
@@ -105,24 +123,6 @@
    "description": "A high-performance C++ engine using SFML to visualize advanced DSA concepts. Features real-time A*, Dijkstra, and BFS pathfinding, plus procedural maze generation (DFS, Prim's) and QuadTree spatial indexing.",
    "homepage": null,
    "pushedAt": "2026-01-27T15:16:46Z"
-  },
-  {
-   "name": "portfolio",
-   "stars": 0,
-   "forks": 0,
-   "language": "JavaScript",
-   "description": null,
-   "homepage": null,
-   "pushedAt": "2026-08-02T14:55:27Z"
-  },
-  {
-   "name": "portfolio-website2",
-   "stars": 1,
-   "forks": 0,
-   "language": "HTML",
-   "description": null,
-   "homepage": null,
-   "pushedAt": "2025-08-07T12:08:54Z"
   },
   {
    "name": "Quantum_Vault",
@@ -134,78 +134,78 @@
    "pushedAt": "2025-09-27T16:14:55Z"
   },
   {
-   "name": "ratekaropk",
-   "stars": 7,
+   "name": "portfolio-website2",
+   "stars": 1,
    "forks": 0,
-   "language": "TypeScript",
-   "description": "🇵🇰 Pakistan's first freelancer rate intelligence tool. Get benchmarked market rates for 45+ skills, calculate FBR taxes with PSEB exemptions, and generate AI-powered client proposals using Next.js 14, Tailwind CSS, Supabase, and OpenAI.",
-   "homepage": "https://ratekaropk.vercel.app",
-   "pushedAt": "2026-05-30T20:34:32Z"
+   "language": "HTML",
+   "description": null,
+   "homepage": null,
+   "pushedAt": "2025-08-07T12:08:54Z"
   }
  ],
  "languages": {
+  "JavaScript": 521173,
   "TypeScript": 1977911,
-  "Dart": 1168902,
-  "C#": 860856,
-  "HTML": 853449,
-  "JavaScript": 476879,
-  "Python": 320614,
+  "PLpgSQL": 16875,
   "CSS": 201806,
+  "Shell": 4045,
+  "HTML": 853449,
+  "Python": 325114,
   "Assembly": 189563,
+  "PowerShell": 20703,
   "Makefile": 187274,
+  "C#": 860856,
+  "Dockerfile": 1990,
+  "Batchfile": 13943,
+  "Dart": 1168902,
   "C++": 142652,
   "CMake": 38020,
-  "PowerShell": 20703,
-  "PLpgSQL": 16875,
-  "Batchfile": 13943,
   "Objective-C": 5418,
-  "Shell": 4045,
   "Swift": 3918,
-  "Dockerfile": 1990,
   "C": 1425,
   "Kotlin": 125,
   "TSQL": 85
  },
  "heads": {
-  "Cipher_Hall": {
-   "sha": "b22e2ee",
-   "date": "2026-12-16T20:12:34Z"
-  },
-  "elevate-ui": {
-   "sha": "efb6ec6",
-   "date": "2026-08-29T00:00:00Z"
-  },
-  "cerberus": {
-   "sha": "740e4f8",
-   "date": "2026-08-07T00:00:00Z"
-  },
-  "MasmGen-LabMaster": {
-   "sha": "d2f0b1e",
-   "date": "2026-07-01T00:00:00Z"
-  },
   "NanoOS-v3": {
    "sha": "d8c4b63",
-   "date": "2026-06-02T00:00:00Z"
+   "date": "2026-06-02T20:44:12Z"
   },
   "ratekaropk": {
    "sha": "68f0c26",
-   "date": "2026-05-30T00:00:00Z"
+   "date": "2026-05-30T20:34:24Z"
   },
-  "DevScopeAI": {
-   "sha": "4d8f91b",
-   "date": "2026-05-24T00:00:00Z"
+  "cerberus": {
+   "sha": "740e4f8",
+   "date": "2026-08-07T14:16:15Z"
   },
-  "Edu-Verse": {
-   "sha": "cfc92aa",
-   "date": "2026-01-28T00:00:00Z"
+  "MasmGen-LabMaster": {
+   "sha": "d2f0b1e",
+   "date": "2026-07-01T10:18:37Z"
   },
   "pathfinding-game": {
    "sha": "094fe47",
-   "date": "2026-01-27T00:00:00Z"
+   "date": "2026-01-27T15:16:41Z"
+  },
+  "Cipher_Hall": {
+   "sha": "b22e2ee",
+   "date": "2026-12-16T20:11:44Z"
+  },
+  "Edu-Verse": {
+   "sha": "cfc92aa",
+   "date": "2026-01-28T10:38:10Z"
+  },
+  "elevate-ui": {
+   "sha": "efb6ec6",
+   "date": "2026-08-29T18:17:51Z"
+  },
+  "DevScopeAI": {
+   "sha": "4d8f91b",
+   "date": "2026-05-24T16:09:15Z"
   }
  },
  "calendar": {
-  "source": "page",
+  "source": "graphql",
   "days": [
    {
     "date": "2025-12-14",
