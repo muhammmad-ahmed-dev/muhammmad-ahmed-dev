@@ -2,6 +2,7 @@
 // Cards are plain strings of SVG. GitHub shows them through <img>, so: no JS, no external
 // fonts or images, CSS animations only.
 import { readFileSync } from 'node:fs';
+import { pixelText } from './pixelfont.mjs';
 
 const FONT = readFileSync(new URL('../data/jetbrains-mono.woff2', import.meta.url)).toString('base64');
 
@@ -119,4 +120,29 @@ export function star(cx, cy, r, fill) {
     pts.push(`${n1(cx + rad * Math.cos(a))},${n1(cy + rad * Math.sin(a))}`);
   }
   return `<polygon points="${pts.join(' ')}" fill="${fill}"/>`;
+}
+
+// two red segments that keep running around the card's rounded border
+export function trace(w, h, phase, dur = 7) {
+  const r = 14, W = w - 1, H = h - 1;
+  const per = Math.round(2 * (W + H) - 8 * r + 2 * Math.PI * r);
+  const seg = Math.round(per * 0.09), gap = per / 2 - seg;
+  const rect = (sw, op) =>
+    `<rect x=".5" y=".5" width="${W}" height="${H}" rx="${r}" fill="none" stroke="${T.red}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round" stroke-dasharray="${seg} ${n1(gap)}" class="trace" style="animation-delay:${phase.toFixed(2)}s"/>`;
+  return {
+    el: rect(5, 0.18) + rect(1.6, 0.95),
+    css: `.trace{animation:trace ${dur}s linear infinite}@keyframes trace{to{stroke-dashoffset:${-per}}}`,
+  };
+}
+
+// small block-letter title with a light wave running through it
+export function pixelTitle(str, x, y, pitch) {
+  const { cells } = pixelText(str);
+  const c = n1(pitch * 0.84);
+  return {
+    el: cells
+      .map((p) => `<rect x="${n1(x + p.col * pitch)}" y="${n1(y + p.row * pitch)}" width="${c}" height="${c}" class="pt" style="animation-delay:${(0.5 + p.col * 0.04 + p.row * 0.02).toFixed(2)}s"/>`)
+      .join(''),
+    css: `.pt{fill:${T.red};animation:pt 5s ease-in-out infinite}@keyframes pt{0%,14%,100%{fill:${T.red}}6%{fill:#ffd2d4}}`,
+  };
 }

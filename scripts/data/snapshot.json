@@ -1,21 +1,12 @@
 {
- "fetchedAt": "2026-12-19T06:31:08.478Z",
+ "fetchedAt": "2026-12-19T20:42:36.628Z",
  "user": {
   "login": "muhammmad-ahmed-dev",
   "name": "Muhammad Ahmed",
-  "followers": 12,
+  "followers": 13,
   "publicRepos": 15
  },
  "repos": [
-  {
-   "name": "muhammmad-ahmed-dev",
-   "stars": 1,
-   "forks": 0,
-   "language": "JavaScript",
-   "description": null,
-   "homepage": null,
-   "pushedAt": "2026-12-18T06:47:40Z"
-  },
   {
    "name": "Cipher_Hall",
    "stars": 1,
@@ -23,7 +14,18 @@
    "language": "JavaScript",
    "description": "CipherHall.com offers free, hands-on cybersecurity and ethical hacking courses. Learn penetration testing, malware analysis, cloud security, digital forensics and more up to 96 courses with browser based labs designed by industry experts.",
    "homepage": "https://cipher-hall.vercel.app",
-   "pushedAt": "2026-12-17T22:24:14Z"
+   "createdAt": "2025-09-27T16:25:08Z",
+   "pushedAt": "2026-12-19T20:29:44Z"
+  },
+  {
+   "name": "muhammmad-ahmed-dev",
+   "stars": 1,
+   "forks": 0,
+   "language": "JavaScript",
+   "description": null,
+   "homepage": null,
+   "createdAt": "2026-02-05T15:07:46Z",
+   "pushedAt": "2026-12-19T06:31:09Z"
   },
   {
    "name": "Full-stack-lab1-",
@@ -32,6 +34,7 @@
    "language": "JavaScript",
    "description": null,
    "homepage": null,
+   "createdAt": "2026-09-14T12:52:02Z",
    "pushedAt": "2026-10-12T14:55:09Z"
   },
   {
@@ -41,6 +44,7 @@
    "language": "TypeScript",
    "description": "Elevate — Closed-loop visual feedback, regression-aware code mutation, and multi-pass UI refinement engine for AI coding agents.",
    "homepage": null,
+   "createdAt": "2026-08-24T11:04:06Z",
    "pushedAt": "2026-08-29T18:18:01Z"
   },
   {
@@ -50,6 +54,7 @@
    "language": "HTML",
    "description": "Cerberus is an automated vulnerability scanner and security assessment platform featuring deep web crawling, CVE mapping, injection testing (XSS, SQLi, RCE), and professional PDF report generation. Built with a .NET Blazor frontend and isolated Python scan workers.",
    "homepage": null,
+   "createdAt": "2026-05-10T10:53:16Z",
    "pushedAt": "2026-08-07T14:16:19Z"
   },
   {
@@ -59,6 +64,7 @@
    "language": "JavaScript",
    "description": null,
    "homepage": null,
+   "createdAt": "2026-08-02T14:54:48Z",
    "pushedAt": "2026-08-02T14:55:27Z"
   },
   {
@@ -68,6 +74,7 @@
    "language": "C#",
    "description": "Offline .NET 10 MASM/Irvine32/Irvine64 lab generator that converts conversational English prompts into ready-to-compile .asm files for university assembly language labs.",
    "homepage": null,
+   "createdAt": "2026-06-08T21:31:28Z",
    "pushedAt": "2026-07-01T10:18:37Z"
   },
   {
@@ -77,6 +84,7 @@
    "language": "C#",
    "description": "An offline C# Blazor project generator that reads lab/exam prompts and generates ready-to-run Blazor apps with CRUD, validation, authentication, RBAC, ADO.NET, EF Core, SQLite, SQL Server, API services, and reusable components.",
    "homepage": null,
+   "createdAt": "2026-06-05T20:34:43Z",
    "pushedAt": "2026-06-07T17:17:49Z"
   },
   {
@@ -86,6 +94,7 @@
    "language": "Assembly",
    "description": "NanoOS v3.0 is an educational, bare-metal 32-bit operating system built completely from scratch using NASM x86 Assembly. Features a cooperative multitasking kernel, hardware drivers, shell parser, graphical file browser, and retro games.",
    "homepage": null,
+   "createdAt": "2026-05-17T16:21:51Z",
    "pushedAt": "2026-06-02T20:45:01Z"
   },
   {
@@ -95,6 +104,7 @@
    "language": "TypeScript",
    "description": "🇵🇰 Pakistan's first freelancer rate intelligence tool. Get benchmarked market rates for 45+ skills, calculate FBR taxes with PSEB exemptions, and generate AI-powered client proposals using Next.js 14, Tailwind CSS, Supabase, and OpenAI.",
    "homepage": "https://ratekaropk.vercel.app",
+   "createdAt": "2026-05-27T19:05:42Z",
    "pushedAt": "2026-05-30T20:34:32Z"
   },
   {
@@ -104,6 +114,7 @@
    "language": "C#",
    "description": "An advanced, unique cyber Blazor project and GitHub vulnerability scanner. Real-time static code analysis engine, hardcoded secrets scanner, and deep Git forensics built in C# .NET 10.",
    "homepage": null,
+   "createdAt": "2026-05-10T11:10:14Z",
    "pushedAt": "2026-05-24T16:15:30Z"
   },
   {
@@ -113,6 +124,7 @@
    "language": "Dart",
    "description": "A Flutter–Firebase university campus app with announcements, marketplace, lost & found, complaints, timetable, AI study planner, placements, and faculty connections. Supports student, admin, recruiter, and faculty roles with secure auth, Firestore, and real-time push & local notifications.",
    "homepage": null,
+   "createdAt": "2026-01-28T10:25:25Z",
    "pushedAt": "2026-01-28T10:38:10Z"
   },
   {
@@ -122,6 +134,7 @@
    "language": "Makefile",
    "description": "A high-performance C++ engine using SFML to visualize advanced DSA concepts. Features real-time A*, Dijkstra, and BFS pathfinding, plus procedural maze generation (DFS, Prim's) and QuadTree spatial indexing.",
    "homepage": null,
+   "createdAt": "2026-01-27T15:15:02Z",
    "pushedAt": "2026-01-27T15:16:46Z"
   },
   {
@@ -131,6 +144,7 @@
    "language": "HTML",
    "description": "Preserve memories for the future with QuantumVault, a sci-fi themed web app. You can create secure digital time capsules with messages and media, set to unlock on a future date you choose. The app includes a private vault to store your capsules, a live chat system, and a simulated AI to analyze your photos.",
    "homepage": null,
+   "createdAt": "2025-09-27T16:12:41Z",
    "pushedAt": "2025-09-27T16:14:55Z"
   },
   {
@@ -140,72 +154,195 @@
    "language": "HTML",
    "description": null,
    "homepage": null,
+   "createdAt": "2025-08-07T07:19:06Z",
    "pushedAt": "2025-08-07T12:08:54Z"
   }
  ],
  "languages": {
-  "JavaScript": 595525,
-  "TypeScript": 2005173,
-  "CSS": 241372,
+  "JavaScript": 603444,
+  "TypeScript": 2011826,
+  "CSS": 237967,
   "PLpgSQL": 17533,
+  "HTML": 860569,
   "Shell": 4045,
-  "HTML": 853492,
+  "Python": 325114,
+  "C#": 860856,
+  "Batchfile": 13943,
   "Assembly": 189563,
   "PowerShell": 20703,
   "Makefile": 187274,
-  "Python": 325114,
-  "Dockerfile": 1990,
+  "TSQL": 85,
   "C++": 142652,
   "CMake": 38020,
-  "C#": 860856,
-  "TSQL": 85,
+  "Dockerfile": 1990,
   "Dart": 1168902,
   "Objective-C": 5418,
   "Swift": 3918,
   "C": 1425,
-  "Kotlin": 125,
-  "Batchfile": 13943
+  "Kotlin": 125
  },
  "heads": {
-  "DevScopeAI": {
-   "sha": "4d8f91b",
-   "date": "2026-05-24T16:09:15Z"
-  },
-  "Cipher_Hall": {
-   "sha": "479dbde",
-   "date": "2026-12-17T22:24:07Z"
-  },
-  "ratekaropk": {
-   "sha": "68f0c26",
-   "date": "2026-05-30T20:34:24Z"
-  },
-  "NanoOS-v3": {
-   "sha": "d8c4b63",
-   "date": "2026-06-02T20:44:12Z"
-  },
   "cerberus": {
    "sha": "740e4f8",
    "date": "2026-08-07T14:16:15Z"
-  },
-  "elevate-ui": {
-   "sha": "efb6ec6",
-   "date": "2026-08-29T18:17:51Z"
-  },
-  "MasmGen-LabMaster": {
-   "sha": "d2f0b1e",
-   "date": "2026-07-01T10:18:37Z"
   },
   "pathfinding-game": {
    "sha": "094fe47",
    "date": "2026-01-27T15:16:41Z"
   },
+  "elevate-ui": {
+   "sha": "efb6ec6",
+   "date": "2026-08-29T18:17:51Z"
+  },
   "Edu-Verse": {
    "sha": "cfc92aa",
    "date": "2026-01-28T10:38:10Z"
+  },
+  "DevScopeAI": {
+   "sha": "4d8f91b",
+   "date": "2026-05-24T16:09:15Z"
+  },
+  "MasmGen-LabMaster": {
+   "sha": "d2f0b1e",
+   "date": "2026-07-01T10:18:37Z"
+  },
+  "NanoOS-v3": {
+   "sha": "d8c4b63",
+   "date": "2026-06-02T20:44:12Z"
+  },
+  "ratekaropk": {
+   "sha": "68f0c26",
+   "date": "2026-05-30T20:34:24Z"
+  },
+  "Cipher_Hall": {
+   "sha": "f0c7bc0",
+   "date": "2026-12-19T20:29:25Z"
   }
  },
+ "commitTimes": [
+  "2025-09-27T16:56:08Z",
+  "2025-09-27T16:59:11Z",
+  "2026-01-27T15:15:02Z",
+  "2026-01-27T15:16:41Z",
+  "2026-01-28T10:26:10Z",
+  "2026-01-28T10:32:27Z",
+  "2026-01-28T10:33:29Z",
+  "2026-01-28T10:35:12Z",
+  "2026-01-28T10:36:19Z",
+  "2026-01-28T10:38:10Z",
+  "2026-05-10T10:56:05Z",
+  "2026-05-10T11:08:31Z",
+  "2026-05-10T11:08:37Z",
+  "2026-05-10T11:21:37Z",
+  "2026-05-10T19:23:37Z",
+  "2026-05-10T23:24:49Z",
+  "2026-05-11T14:11:30Z",
+  "2026-05-12T21:37:54Z",
+  "2026-05-12T21:44:31Z",
+  "2026-05-12T21:46:04Z",
+  "2026-05-24T15:53:23Z",
+  "2026-05-24T16:00:03Z",
+  "2026-05-24T16:02:22Z",
+  "2026-05-24T16:09:15Z",
+  "2026-05-24T16:40:46Z",
+  "2026-05-27T19:06:31Z",
+  "2026-05-27T19:16:48Z",
+  "2026-05-27T19:42:32Z",
+  "2026-05-27T19:48:08Z",
+  "2026-05-27T21:12:30Z",
+  "2026-05-27T21:17:27Z",
+  "2026-05-27T21:32:34Z",
+  "2026-05-27T21:40:20Z",
+  "2026-05-27T21:54:22Z",
+  "2026-05-27T22:03:24Z",
+  "2026-05-27T22:46:50Z",
+  "2026-05-28T15:16:08Z",
+  "2026-05-28T15:57:07Z",
+  "2026-05-28T16:22:30Z",
+  "2026-05-28T16:53:23Z",
+  "2026-05-28T17:18:51Z",
+  "2026-05-28T17:47:29Z",
+  "2026-05-28T17:53:20Z",
+  "2026-05-28T17:59:42Z",
+  "2026-05-29T15:00:36Z",
+  "2026-05-29T15:39:35Z",
+  "2026-05-29T18:38:11Z",
+  "2026-05-29T18:50:51Z",
+  "2026-05-30T18:39:20Z",
+  "2026-05-30T20:15:27Z",
+  "2026-05-30T20:34:24Z",
+  "2026-06-08T21:33:38Z",
+  "2026-06-09T17:00:42Z",
+  "2026-07-01T10:18:37Z",
+  "2026-08-07T14:09:37Z",
+  "2026-08-07T14:16:15Z",
+  "2026-08-24T11:11:10Z",
+  "2026-08-24T11:31:32Z",
+  "2026-08-24T11:45:57Z",
+  "2026-08-24T11:47:26Z",
+  "2026-08-24T18:15:45Z",
+  "2026-08-24T18:20:17Z",
+  "2026-08-24T18:31:13Z",
+  "2026-08-24T18:33:22Z",
+  "2026-08-24T18:43:28Z",
+  "2026-08-24T18:55:55Z",
+  "2026-08-24T18:57:41Z",
+  "2026-08-24T19:06:29Z",
+  "2026-08-24T19:43:51Z",
+  "2026-08-24T19:45:58Z",
+  "2026-08-24T19:56:46Z",
+  "2026-08-24T20:04:16Z",
+  "2026-08-29T17:27:36Z",
+  "2026-08-29T18:16:05Z",
+  "2026-08-29T18:17:51Z",
+  "2026-12-10T18:38:32Z",
+  "2026-12-10T18:41:18Z",
+  "2026-12-10T18:52:51Z",
+  "2026-12-16T19:02:38Z",
+  "2026-12-16T19:04:47Z",
+  "2026-12-16T19:04:48Z",
+  "2026-12-16T19:09:09Z",
+  "2026-12-16T20:07:15Z",
+  "2026-12-16T20:07:58Z",
+  "2026-12-16T20:09:12Z",
+  "2026-12-16T20:09:39Z",
+  "2026-12-16T20:11:44Z",
+  "2026-12-16T23:28:58Z",
+  "2026-12-16T23:31:58Z",
+  "2026-12-17T00:25:32Z",
+  "2026-12-17T00:25:41Z",
+  "2026-12-17T00:25:42Z",
+  "2026-12-17T00:42:51Z",
+  "2026-12-17T00:42:51Z",
+  "2026-12-17T00:42:51Z",
+  "2026-12-17T01:02:58Z",
+  "2026-12-17T01:02:59Z",
+  "2026-12-17T01:19:37Z",
+  "2026-12-17T01:19:38Z",
+  "2026-12-17T01:19:39Z",
+  "2026-12-17T01:43:26Z",
+  "2026-12-17T01:46:26Z",
+  "2026-12-17T01:57:07Z",
+  "2026-12-17T01:57:58Z",
+  "2026-12-17T02:01:56Z",
+  "2026-12-17T15:05:28Z",
+  "2026-12-17T16:34:06Z",
+  "2026-12-17T17:25:39Z",
+  "2026-12-17T21:55:23Z",
+  "2026-12-17T22:20:37Z",
+  "2026-12-17T22:24:07Z",
+  "2026-12-19T13:50:29Z",
+  "2026-12-19T14:00:27Z",
+  "2026-12-19T14:27:47Z",
+  "2026-12-19T14:31:20Z",
+  "2026-12-19T14:33:59Z",
+  "2026-12-19T15:26:02Z",
+  "2026-12-19T15:42:47Z",
+  "2026-12-19T20:28:04Z",
+  "2026-12-19T20:29:25Z"
+ ],
  "calendar": {
-  "source": "graphql",
+  "source": "page",
   "days": [
    {
     "date": "2025-12-14",
@@ -2059,8 +2196,8 @@
    },
    {
     "date": "2026-12-19",
-    "count": 0,
-    "level": 0
+    "count": 30,
+    "level": 4
    }
   ]
  }

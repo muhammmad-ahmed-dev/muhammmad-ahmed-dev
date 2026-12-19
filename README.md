@@ -17,7 +17,19 @@
 </p>
 
 <p align="center">
-  <img src="assets/activity.svg" width="100%" alt="113 contributions in the last year" />
+  <img src="assets/activity.svg" width="100%" alt="143 contributions in the last year" />
+</p>
+
+<p align="center">
+  <img src="assets/clock.svg" width="100%" alt="commit clock: the hours and weekdays my commits land on" />
+</p>
+
+<p align="center">
+  <a href="https://cipher-hall.vercel.app"><img src="assets/spotlight.svg" width="100%" alt="CipherHall, live at cipher-hall.vercel.app. Free security courses that run the attack first, explain why it works, then walk you through the fix." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammmad-ahmed-dev/NanoOS-v3"><img src="assets/nanoos.svg" width="100%" alt="NanoOS: A 32-bit operating system with no C and no libraries. It boots from its own 512-byte boot sector." /></a>
 </p>
 
 <p align="center">
@@ -37,6 +49,19 @@
 <p align="center">
   <a href="https://github.com/muhammmad-ahmed-dev/cerberus"><img src="assets/project-cerberus.svg" width="49%" alt="cerberus: Automated vulnerability scanner: deep crawling, XSS / SQLi / RCE testing, CVE mapping and PDF audit reports." /></a>
   <a href="https://github.com/muhammmad-ahmed-dev/Edu-Verse"><img src="assets/project-edu-verse.svg" width="49%" alt="Edu-Verse: Campus app for students, faculty, recruiters and admins: marketplace, lost & found, timetable, AI study planner." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammmad-ahmed-dev/pathfinding-game"><img src="assets/project-pathfinding-game.svg" width="49%" alt="pathfinding-game: A C++ engine that draws A*, Dijkstra and BFS as they search, with maze generation and a quadtree spatial index." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/project-masmgen-labmaster.svg" width="49%" alt="MasmGen-LabMaster: Plain-English lab prompts in, ready-to-compile .asm files out, for Irvine32 and Irvine64. Runs fully offline." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammmad-ahmed-dev/elevate-ui"><img src="assets/workshop.svg" width="100%" alt="in progress: elevate-ui. AI agents write UIs that work but look off. Elevate renders the page, critiques it and checks every fix." /></a>
+</p>
+
+<p align="center">
+  <img src="assets/journey.svg" width="100%" alt="journey: first site, pathfinding, edu-verse, cerberus, devscopeai, nanoos, ratekaropk, masmgen, elevate-ui" />
 </p>
 
 <p align="center">

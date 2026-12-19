@@ -30,6 +30,7 @@ export async function fetchAll({ user, token, featured }) {
       language: r.language,
       description: r.description,
       homepage: r.homepage || null,
+      createdAt: r.created_at,
       pushedAt: r.pushed_at,
     }));
 
@@ -41,13 +42,23 @@ export async function fetchAll({ user, token, featured }) {
     }),
   );
 
+  // latest commit per repo for the git log, and commit times for the clock
   const heads = {};
+  const commitTimes = [];
   await Promise.all(
     featured.map(async (name) => {
-      const [c] = await get(`/repos/${user}/${name}/commits?per_page=1`);
-      if (c) heads[name] = { sha: c.sha.slice(0, 7), date: c.commit.committer.date };
+      const list = await get(`/repos/${user}/${name}/commits?per_page=100`);
+      if (list[0]) heads[name] = { sha: list[0].sha.slice(0, 7), date: list[0].commit.committer.date };
+      // only my own commits count: teammates and shared authors are skipped, and commits whose
+      // email isn't linked to an account are matched by author name
+      for (const c of list) {
+        const login = c.author?.login === 'invalid-email-address' ? null : c.author?.login;
+        const mine = login ? login === user : /^muhamm+ad[- ]ahmed/i.test(c.commit.author.name);
+        if (mine) commitTimes.push(c.commit.author.date);
+      }
     }),
   );
+  commitTimes.sort();
 
   let calendar;
   if (token) {
@@ -65,6 +76,7 @@ export async function fetchAll({ user, token, featured }) {
     repos,
     languages,
     heads,
+    commitTimes,
     calendar,
   };
 }

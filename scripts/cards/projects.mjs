@@ -1,6 +1,6 @@
 // projects: a header strip, one card per repo (each its own SVG so the README can link it),
 // and the link buttons.
-import { doc, label, esc, wrap, star, textWidth, icon, n1, T } from '../lib/svg.mjs';
+import { doc, label, esc, wrap, star, textWidth, icon, trace, T } from '../lib/svg.mjs';
 
 export function projectsHeader({ data, content }) {
   const stars = data.repos.reduce((s, r) => s + r.stars, 0);
@@ -97,19 +97,6 @@ export function linkCard({ link, data, icons }) {
     tr.css,
   ].join('\n');
   return doc({ w, h, title: `${link.label}: ${handle}`, css, body: body.join('\n') });
-}
-
-// two red segments that keep running around the card's rounded border
-function trace(w, h, phase, dur = 7) {
-  const r = 14, W = w - 1, H = h - 1;
-  const per = Math.round(2 * (W + H) - 8 * r + 2 * Math.PI * r);
-  const seg = Math.round(per * 0.09), gap = per / 2 - seg;
-  const rect = (sw, op) =>
-    `<rect x=".5" y=".5" width="${W}" height="${H}" rx="${r}" fill="none" stroke="${T.red}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linecap="round" stroke-dasharray="${seg} ${n1(gap)}" class="trace" style="animation-delay:${phase.toFixed(2)}s"/>`;
-  return {
-    el: rect(5, 0.18) + rect(1.6, 0.95),
-    css: `.trace{animation:trace ${dur}s linear infinite}@keyframes trace{to{stroke-dashoffset:${-per}}}`,
-  };
 }
 
 export function footer() {
