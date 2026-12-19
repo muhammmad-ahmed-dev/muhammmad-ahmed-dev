@@ -37,23 +37,23 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/Cipher_Hall"><img src="assets/project-cipher-hall.svg" width="49%" alt="Cipher_Hall: Free, hands-on cybersecurity courses with browser-based labs: pentesting, malware analysis, cloud security, forensics." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/NanoOS-v3"><img src="assets/project-nanoos-v3.svg" width="49%" alt="NanoOS-v3: A bare-metal 32-bit OS written from scratch: bootloader, cooperative multitasking kernel, drivers, shell and retro games." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/Cipher_Hall"><img src="assets/project-cipher-hall.svg" width="412" alt="Cipher_Hall: Free cybersecurity courses with quizzes, XP, verifiable certificates, an explainable recommender and an AI tutor." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/NanoOS-v3"><img src="assets/project-nanoos-v3.svg" width="412" alt="NanoOS-v3: A bare-metal 32-bit OS written from scratch: bootloader, cooperative multitasking kernel, drivers, shell and retro games." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/ratekaropk"><img src="assets/project-ratekaropk.svg" width="49%" alt="ratekaropk: Pakistan's first freelancer rate tool: benchmarked rates for 45+ skills, FBR tax calculator, AI-written proposals." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/DevScopeAI"><img src="assets/project-devscopeai.svg" width="49%" alt="DevScopeAI: Security scanner for any GitHub repo: real-time static analysis, hardcoded-secret detection and git forensics." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/ratekaropk"><img src="assets/project-ratekaropk.svg" width="412" alt="ratekaropk: Pakistan's first freelancer rate tool: benchmarked rates for 45+ skills, FBR tax calculator, AI-written proposals." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/DevScopeAI"><img src="assets/project-devscopeai.svg" width="412" alt="DevScopeAI: Security scanner for any GitHub repo: real-time static analysis, hardcoded-secret detection and git forensics." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/cerberus"><img src="assets/project-cerberus.svg" width="49%" alt="cerberus: Automated vulnerability scanner: deep crawling, XSS / SQLi / RCE testing, CVE mapping and PDF audit reports." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/Edu-Verse"><img src="assets/project-edu-verse.svg" width="49%" alt="Edu-Verse: Campus app for students, faculty, recruiters and admins: marketplace, lost & found, timetable, AI study planner." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/cerberus"><img src="assets/project-cerberus.svg" width="412" alt="cerberus: Automated vulnerability scanner: deep crawling, XSS / SQLi / RCE testing, CVE mapping and PDF audit reports." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/Edu-Verse"><img src="assets/project-edu-verse.svg" width="412" alt="Edu-Verse: Campus app for students, faculty, recruiters and admins: marketplace, lost & found, timetable, AI study planner." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/pathfinding-game"><img src="assets/project-pathfinding-game.svg" width="49%" alt="pathfinding-game: A C++ engine that draws A*, Dijkstra and BFS as they search, with maze generation and a quadtree spatial index." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/project-masmgen-labmaster.svg" width="49%" alt="MasmGen-LabMaster: Plain-English lab prompts in, ready-to-compile .asm files out, for Irvine32 and Irvine64. Runs fully offline." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/pathfinding-game"><img src="assets/project-pathfinding-game.svg" width="412" alt="pathfinding-game: A C++ engine that draws A*, Dijkstra and BFS as they search, with maze generation and a quadtree spatial index." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/project-masmgen-labmaster.svg" width="412" alt="MasmGen-LabMaster: Plain-English lab prompts in, ready-to-compile .asm files out, for Irvine32 and Irvine64. Runs fully offline." /></a>
 </p>
 
 <p align="center">
@@ -65,9 +65,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/muhammadahmed6"><img src="assets/link-linkedin.svg" width="32%" alt="LinkedIn" /></a>
-  <a href="https://instagram.com/muhammadahmed2166"><img src="assets/link-instagram.svg" width="32%" alt="Instagram" /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev?tab=repositories"><img src="assets/link-github.svg" width="32%" alt="All repos" /></a>
+  <a href="https://www.linkedin.com/in/muhammadahmed6"><img src="assets/link-linkedin.svg" width="272" alt="LinkedIn" /></a>
+  <a href="https://instagram.com/muhammadahmed2166"><img src="assets/link-instagram.svg" width="272" alt="Instagram" /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev?tab=repositories"><img src="assets/link-github.svg" width="272" alt="All repos" /></a>
 </p>
 
 <p align="center">

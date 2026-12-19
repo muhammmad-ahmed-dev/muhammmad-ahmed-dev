@@ -45,7 +45,7 @@ export function stats({ data, content, calendar }) {
     }
     const top = BASE - n * (BH + BG);
     body.push(
-      `<text x="${x + BW / 2}" y="${top - 8}" text-anchor="middle" font-size="14" class="b val" style="animation-delay:${(0.3 + i * 0.12 + n * 0.035).toFixed(2)}s">${b.v.toLocaleString('en-US')}</text>`,
+      `<text x="${x + BW / 2}" y="${top - 8}" text-anchor="middle" font-size="14" class="b" style="animation-delay:${(0.3 + i * 0.12 + n * 0.035).toFixed(2)}s">${b.v.toLocaleString('en-US')}</text>`,
       `<text x="${x + BW / 2}" y="${BASE + 18}" text-anchor="middle" font-size="10.5" class="dim">${b.k}</text>`,
     );
     if (b.sub) body.push(`<text x="${x + BW / 2}" y="${BASE + 32}" text-anchor="middle" font-size="9.5" class="mute">${b.sub}</text>`);
@@ -54,9 +54,7 @@ export function stats({ data, content, calendar }) {
   // bars build up block by block, hold, clear, and build again (7s loop)
   css.push(
     `.blk{animation:blk 7s ease-out infinite backwards}`,
-    `@keyframes blk{0%{opacity:0;transform:translateY(5px)}5%{opacity:1;transform:none}84%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-3px)}}`,
-    `.val{animation:val 7s ease-out infinite backwards}`,
-    `@keyframes val{0%{opacity:0;transform:translateY(4px)}5%{opacity:1;transform:none}84%{opacity:1}90%,100%{opacity:0}}`,
+    `@keyframes blk{0%{opacity:.3}5%,88%{opacity:1}96%,100%{opacity:.3}}`,
   );
 
   // languages

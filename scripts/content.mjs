@@ -47,7 +47,7 @@ export const stackLabels = {
 export const projects = [
   {
     repo: 'Cipher_Hall', lang: 'JavaScript', tags: ['React', 'NestJS', 'Postgres'], live: 'cipher-hall.vercel.app',
-    desc: 'Free, hands-on cybersecurity courses with browser-based labs: pentesting, malware analysis, cloud security, forensics.',
+    desc: 'Free cybersecurity courses with quizzes, XP, verifiable certificates, an explainable recommender and an AI tutor.',
   },
   {
     repo: 'NanoOS-v3', lang: 'Assembly', tags: ['NASM', 'x86', 'osdev'],

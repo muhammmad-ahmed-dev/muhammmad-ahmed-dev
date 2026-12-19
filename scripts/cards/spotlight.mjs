@@ -49,7 +49,7 @@ export function spotlight({ content }) {
       `<text x="${fx}" y="${fy + 39}" font-size="10.5" class="mute">${esc(what)}</text>`,
     );
   });
-  y += 110;
+  y += 116;
   s.notes.forEach((l) => { body.push(`<text x="${RX}" y="${y}" font-size="11.5" class="dim">${esc(l)}</text>`); y += 17; });
 
   const by = Y + BAR + IH - 36;

@@ -58,7 +58,7 @@ export function projectCard({ project: p, data, index }) {
     tx += textWidth(t, 10.5) + 12;
   }
   const sc = String(repo.stars);
-  body.push(star(w - 26 - textWidth(sc, 11.5) - 10, fy - 4, 6, T.pink), `<text x="${w - 22}" y="${fy}" text-anchor="end" font-size="11.5" class="sb">${sc}</text>`);
+  if (repo.stars) body.push(star(w - 26 - textWidth(sc, 11.5) - 10, fy - 4, 6, T.pink), `<text x="${w - 22}" y="${fy}" text-anchor="end" font-size="11.5" class="sb">${sc}</text>`);
 
   const tr = trace(w, h, -index * 1.7);
   body.push(tr.el);
