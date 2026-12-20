@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/activity.svg" width="100%" alt="149 contributions in the last year" />
+  <img src="assets/activity.svg" width="100%" alt="150 contributions in the last year" />
 </p>
 
 <p align="center">
