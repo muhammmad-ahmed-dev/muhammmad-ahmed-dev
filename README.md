@@ -31,7 +31,7 @@
 <p align="center">
   <a href="https://noblecorembs.com"><img src="assets/client-noblecore.svg" width="272" alt="NobleCoreMBS: Medical billing and revenue cycle company site for healthcare practices." /></a>
   <a href="https://muhammadanss.com"><img src="assets/client-muhammadans.svg" width="272" alt="Muhammad Ans: Medical documentation and RCM freelancer, with a service plan builder." /></a>
-  <a href="https://revcareedge.com"><img src="assets/client-revcare.svg" width="272" alt="RevCare Edge: Live in the United States only. Every other country gets this screen." /></a>
+  <a href="https://revcareedge.com"><img src="assets/client-revcare.svg" width="272" alt="RevCare Edge: Medical billing and RCM company site. It opens only inside the United States." /></a>
 </p>
 
 <p align="center">
