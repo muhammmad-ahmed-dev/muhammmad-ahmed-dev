@@ -114,13 +114,14 @@ export const clients = [
   },
 ];
 
-// featured card. Counts: 60 published courses / 12 tracks / 1,915 lessons in the seeded catalog,
-// 57 endpoints from docs/API.md. Screenshots: 960x600 webp in scripts/data/.
+// featured card. Counts: 60 published courses / 12 tracks / 1,866 lessons on the live site,
+// 57 endpoints from docs/API.md. The page image is one 1280x732 view per homepage
+// section, stacked; the header is separate because it stays put while the page scrolls.
 export const spotlight = {
   repo: 'Cipher_Hall', title: 'CIPHERHALL', host: 'cipher-hall.vercel.app',
-  shots: ['cipherhall-1.webp', 'cipherhall-2.webp', 'cipherhall-3.webp'],
+  head: 'cipherhall-head.webp', page: 'cipherhall-page.webp', frames: 13,
   desc: 'Free security courses that run the attack first, explain why it works, then walk you through the fix.',
-  facts: [['60', 'courses'], ['1,915', 'lessons'], ['12', 'tracks'], ['57', 'API endpoints']],
+  facts: [['60', 'courses'], ['1,866', 'lessons'], ['12', 'tracks'], ['57', 'API endpoints']],
   notes: ['React 19 · NestJS · Postgres', 'course recommender + AI tutor', 'built by a team of 3'],
 };
 

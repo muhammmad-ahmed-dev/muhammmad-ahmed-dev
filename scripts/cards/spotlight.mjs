@@ -1,4 +1,4 @@
-// spotlight: the live project, with real screenshots of the site in a browser frame.
+// spotlight: the live project, its real homepage scrolling section by section in a browser frame.
 import { readFileSync } from 'node:fs';
 import { doc, label, esc, wrap, textWidth, pixelTitle, trace, n1, T } from '../lib/svg.mjs';
 
@@ -6,8 +6,9 @@ export function spotlight({ content }) {
   const s = content.spotlight;
   const H = 392;
   const X = 26, Y = 52, IW = 478, BAR = 24, IH = n1((IW * 600) / 960);
-  const HOLD = 5, LOOP = HOLD * s.shots.length;
-  const shots = s.shots.map((f) => readFileSync(new URL(`../data/${f}`, import.meta.url)).toString('base64'));
+  const HEAD = n1((IW * 65) / 1280), VH = n1(IH - HEAD);
+  const HOLD = 2.1, SLIDE = 0.8, LOOP = s.frames * (HOLD + SLIDE);
+  const b64 = (f) => readFileSync(new URL(`../data/${f}`, import.meta.url)).toString('base64');
   const body = [
     label(26, 32, 'featured', `curl -I ${s.host}`),
     `<text x="812" y="32" text-anchor="end"><tspan class="blue b">200</tspan><tspan class="mute"> OK</tspan></text>`,
@@ -20,19 +21,11 @@ export function spotlight({ content }) {
     [0, 1, 2].map((i) => `<rect x="${X + 12 + i * 12}" y="${Y + 8.5}" width="7" height="7" fill="${[T.red, T.ramp[4], T.ramp[2]][i]}"/>`).join(''),
     `<text x="${X + 58}" y="${Y + 16}" font-size="10.5" class="dim">${esc(url)}</text>`,
     `<g clip-path="url(#view)">`,
-    shots.map((b64, i) => `<image href="data:image/webp;base64,${b64}" x="${X}" y="${Y + BAR}" width="${IW}" height="${IH}" class="shot" style="animation-delay:${i * HOLD}s${i ? ';opacity:0' : ''}"/>`).join('\n'),
-    `<rect x="${X}" y="${Y + BAR - 60}" width="${IW}" height="60" fill="url(#beam)" class="beam"/></g>`,
+    `<image href="data:image/webp;base64,${b64(s.page)}" x="${X}" y="${n1(Y + BAR + HEAD)}" width="${IW}" height="${n1(VH * s.frames)}" preserveAspectRatio="none" class="page"/>`,
+    `<image href="data:image/webp;base64,${b64(s.head)}" x="${X}" y="${Y + BAR}" width="${IW}" height="${HEAD}" preserveAspectRatio="none"/>`,
+    `<rect x="${X}" y="${n1(Y + BAR + HEAD - 1)}" width="${IW}" height="1.6" fill="${T.red}" class="read"/></g>`,
     `<rect x="${X}" y="${Y}" width="${IW}" height="${BAR + IH}" rx="8" fill="none" stroke="#2c2c34"/>`,
   );
-  // one progress tick per screenshot
-  shots.forEach((_, i) => {
-    const x = X + IW - 12 - (shots.length - i) * 26;
-    body.push(
-      `<rect x="${x}" y="${Y + 11}" width="21" height="3" fill="${T.ramp[1]}"/>`,
-      `<rect x="${x}" y="${Y + 11}" width="21" height="3" fill="${T.red}" class="tick" style="animation-delay:${i * HOLD}s"/>`,
-    );
-  });
-
   // right column
   const RX = 530;
   const title = pixelTitle(s.title, RX, Y + 2, 4.75);
@@ -63,18 +56,15 @@ export function spotlight({ content }) {
   const tr = trace(840, H, 0, 10);
   body.push(tr.el);
 
-  const on = 100 / shots.length;
+  // hold on each section, slide to the next, then run back up to the top
+  const at = (sec) => n1((sec / LOOP) * 100);
+  const steps = (prop) => [...Array(s.frames).keys()].map((i) => `${at(i * (HOLD + SLIDE))}%,${at(i * (HOLD + SLIDE) + HOLD)}%{transform:${prop(i)}}`).join('') + `100%{transform:${prop(0)}}`;
   const defs =
     `<clipPath id="view"><rect x="${X}" y="${Y + BAR}" width="${IW}" height="${IH}"/></clipPath>` +
-    `<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.red}" stop-opacity="0"/><stop offset="1" stop-color="${T.red}" stop-opacity=".3"/></linearGradient>` +
     `<linearGradient id="glint"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
   const css = [
-    // each shot fades in over the previous one and stays until the next has covered it
-    `.shot{transform-origin:${X + IW / 2}px ${Y + BAR + IH / 2}px;animation:shot ${LOOP}s linear infinite}`,
-    `@keyframes shot{0%{opacity:0;transform:scale(1)}5%{opacity:1}${n1(on)}%{opacity:1}${n1(on + 5)}%{opacity:0;transform:scale(1.035)}100%{opacity:0;transform:scale(1)}}`,
-    `.shot:first-of-type{animation-name:first}@keyframes first{0%{opacity:1;transform:scale(1)}${n1(on)}%{opacity:1}${n1(on + 5)}%{opacity:0;transform:scale(1.035)}95%{opacity:0;transform:scale(1)}100%{opacity:1}}`,
-    `.beam{animation:beam ${HOLD}s ease-in-out infinite}@keyframes beam{0%{opacity:0;transform:translateY(0)}15%,80%{opacity:1}100%{opacity:0;transform:translateY(${IH + 60}px)}}`,
-    `.tick{transform-box:fill-box;transform-origin:left;animation:tick ${LOOP}s linear infinite backwards}@keyframes tick{0%{transform:scaleX(0)}${n1(on)}%{transform:scaleX(1);opacity:1}${n1(on + 1)}%,100%{transform:scaleX(1);opacity:0}}`,
+    `.page{animation:page ${n1(LOOP)}s ease-in-out infinite}@keyframes page{${steps((i) => `translateY(${n1(-i * VH)}px)`)}}`,
+    `.read{transform-box:fill-box;transform-origin:left;animation:read ${n1(LOOP)}s ease-in-out infinite}@keyframes read{${steps((i) => `scaleX(${n1((i / (s.frames - 1)) * 100) / 100})`)}}`,
     `.run{animation:run 3.6s linear infinite}@keyframes run{from{stroke-dashoffset:26}to{stroke-dashoffset:-130}}`,
     `.nudge{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(4px)}}`,
     `.glint{animation:glint 4.5s ease-in-out infinite}@keyframes glint{0%,50%{opacity:0;transform:translateX(0)}55%{opacity:1}85%{opacity:1}90%,100%{opacity:0;transform:translateX(236px)}}`,
