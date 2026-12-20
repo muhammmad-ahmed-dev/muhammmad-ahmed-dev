@@ -336,7 +336,7 @@ export function clientCard({ c, index }) {
     tr.el,
   ];
   const css = [
-    `.page{animation:page 24s ease-in-out infinite}@keyframes page{0%,8%{transform:none}50%,58%{transform:translateY(${n1(-move)}px)}100%{transform:none}}`,
+    `.page{animation:page ${Math.max(24, Math.round(move / 25))}s ease-in-out infinite}@keyframes page{0%,8%{transform:none}50%,58%{transform:translateY(${n1(-move)}px)}100%{transform:none}}`,
     `.beam{animation:beam 4s linear infinite}@keyframes beam{to{transform:translateY(${fh + 40}px)}}`, tr.css,
   ].join('\n');
   const defs =

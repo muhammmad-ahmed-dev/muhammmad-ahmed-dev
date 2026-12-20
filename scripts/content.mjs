@@ -109,8 +109,8 @@ export const clients = [
     desc: 'Medical documentation and RCM freelancer, with a service plan builder.',
   },
   {
-    id: 'revcare', name: 'RevCare Edge', host: 'revcareedge.com', image: 'client-revcare.webp', size: [480, 1573], bg: '#fff', status: 'US only',
-    desc: 'Medical billing and RCM company site. It opens only inside the United States.',
+    id: 'revcare', name: 'RevCare Edge', host: 'revcareedge.com', image: 'client-revcare.webp', size: [480, 1997], bg: '#fff', status: 'live',
+    desc: 'Medical billing and RCM company site. Opens from the United States only.',
   },
 ];
 
