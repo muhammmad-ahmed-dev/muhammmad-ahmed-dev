@@ -44,38 +44,73 @@ export const stackLabels = {
   cplusplus: 'C++', csharp: 'C#', python: 'Python', asm: 'x86 asm', qt: 'Qt', linux: 'Linux', sfml: 'SFML',
 };
 
-export const projects = [
+// running project cards, in page order. `draw` names the screen in cards/demos.mjs.
+// Counts come from the repos: wc -l, files under module/ and Analyzers/, route decorators.
+export const demos = [
   {
-    repo: 'Cipher_Hall', lang: 'JavaScript', tags: ['React', 'NestJS', 'Postgres'], live: 'cipher-hall.vercel.app',
-    desc: 'Free cybersecurity courses with quizzes, XP, verifiable certificates, an explainable recommender and an AI tutor.',
+    draw: 'aletheia', repo: 'aletheia', url: 'https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA', title: 'ALETHEIA',
+    cmd: 'forensic workstation', right: 'output of a real run',
+    desc: 'A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte.',
+    facts: [['7,124', 'lines of C / C++'], ['1.4x', 'faster verify'], ['3', 'xv6 syscalls'], ['3', 'developers']],
+    notes: ['mine: evidence acquisition', 'C11 · Qt 6 · SQLite · linux 6.12'],
   },
   {
-    repo: 'NanoOS-v3', lang: 'Assembly', tags: ['NASM', 'x86', 'osdev'],
-    desc: 'A bare-metal 32-bit OS written from scratch: bootloader, cooperative multitasking kernel, drivers, shell and retro games.',
+    draw: 'cerberus', repo: 'cerberus', title: 'CERBERUS', cmd: 'vulnerability scanner', right: 'example scan',
+    desc: 'Scans a target you own: recon, ports, CVE lookup and web attacks, then writes the PDF report.',
+    facts: [['18', 'scanner files'], ['5', 'scan profiles'], ['4', 'extra tools'], ['PDF', 'audit report']],
+    notes: ['Python workers + Blazor UI', 'only for authorized targets'],
   },
   {
-    repo: 'ratekaropk', lang: 'TypeScript', tags: ['Next.js', 'Supabase', 'OpenAI'], live: 'ratekaropk.vercel.app',
-    desc: "Pakistan's first freelancer rate tool: benchmarked rates for 45+ skills, FBR tax calculator, AI-written proposals.",
+    draw: 'devscope', repo: 'DevScopeAI', title: 'DEVSCOPE', cmd: 'static analysis', right: 'example scan',
+    desc: 'Paste a GitHub repo. It clones it, reads the code and git history, and scores the health.',
+    facts: [['13', 'analyzers'], ['12.8k', 'lines C# / Razor'], ['4', 'pipeline stages'], ['PDF', '+ CSV export']],
+    notes: ['.NET 10 · Blazor · Supabase', 'secrets, taint, git forensics'],
   },
   {
-    repo: 'DevScopeAI', lang: 'C#', tags: ['Blazor', '.NET 10'],
-    desc: 'Security scanner for any GitHub repo: real-time static analysis, hardcoded-secret detection and git forensics.',
+    draw: 'quantum', repo: 'Quantum_Vault', title: 'QUANTUM', cmd: 'time capsules', right: 'example capsule',
+    desc: 'Digital time capsules: seal a message today and it only opens on the date you picked.',
+    facts: [['42', 'API routes'], ['5', 'capsule types'], ['1,024', 'shots per circuit'], ['live', 'chat']],
+    notes: ['FastAPI · MongoDB · Redis', 'circuits run on qiskit'],
   },
   {
-    repo: 'cerberus', lang: 'Python', tags: ['Blazor', 'scan workers'],
-    desc: 'Automated vulnerability scanner: deep crawling, XSS / SQLi / RCE testing, CVE mapping and PDF audit reports.',
+    draw: 'pathfinding', repo: 'pathfinding-game', title: 'PATHFIND', cmd: 'A* vs BFS vs DFS', right: 'real searches, same map',
+    desc: 'Draw walls, pick a start and an end, then watch each algorithm hunt for the way through.',
+    facts: [['2,588', 'lines of C++'], ['4', 'searches'], ['3', 'maze generators'], ['60x40', 'grid']],
+    notes: ['C++ · SFML · quadtree', 'semester project'],
   },
   {
-    repo: 'Edu-Verse', lang: 'Dart', tags: ['Flutter', 'Firebase'],
-    desc: 'Campus app for students, faculty, recruiters and admins: marketplace, lost & found, timetable, AI study planner.',
+    draw: 'eduverse', repo: 'Edu-Verse', title: 'EDUVERSE', cmd: 'flutter run', right: 'example data',
+    desc: 'One campus app for everyone: timetable, lost & found, marketplace, placements, AI planner.',
+    facts: [['33k', 'lines of Dart'], ['4', 'user roles'], ['8', 'home modules'], ['push', 'notifications']],
+    notes: ['Flutter · Firebase · GetX', 'semester project'],
+  },
+];
+
+// half-width running cards
+export const minis = [
+  {
+    draw: 'ratekaro', repo: 'ratekaropk', right: '', tags: 'Next.js · Supabase · OpenAI · ratekaropk.vercel.app',
+    desc: 'Freelance rates in Pakistan for 45+ skills, with an FBR tax calculator and AI-written proposals.',
   },
   {
-    repo: 'pathfinding-game', lang: 'C++', tags: ['SFML', 'DSA'],
-    desc: 'A C++ engine that draws A*, Dijkstra and BFS as they search, with maze generation and a quadtree spatial index.',
+    draw: 'masmgen', repo: 'MasmGen-LabMaster', right: 'runs offline', tags: '.NET 10 · MASM · Irvine32 / Irvine64',
+    desc: 'Plain-English lab prompts in, ready-to-compile assembly files out.',
+  },
+];
+
+// client sites. Images are captures of the public pages.
+export const clients = [
+  {
+    id: 'noblecore', name: 'NobleCoreMBS', host: 'noblecorembs.com', image: 'client-noble.webp', size: [480, 1368], bg: '#fff', status: 'live',
+    desc: 'Medical billing and revenue cycle company site for healthcare practices.',
   },
   {
-    repo: 'MasmGen-LabMaster', lang: 'C#', tags: ['.NET 10', 'MASM', 'offline'],
-    desc: 'Plain-English lab prompts in, ready-to-compile .asm files out, for Irvine32 and Irvine64. Runs fully offline.',
+    id: 'muhammadans', name: 'Muhammad Ans', host: 'muhammadanss.com', image: 'client-anss.webp', size: [480, 1680], bg: '#050d16', status: 'live',
+    desc: 'Medical documentation and RCM freelancer, with a service plan builder.',
+  },
+  {
+    id: 'revcare', name: 'RevCare Edge', host: 'revcareedge.com', image: 'client-revcare.webp', size: [600, 550], bg: '#131d33', status: 'US only',
+    desc: 'Live in the United States only. Every other country gets this screen.',
   },
 ];
 

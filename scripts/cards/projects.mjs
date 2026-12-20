@@ -1,76 +1,9 @@
-// projects: a header strip, one card per repo (each its own SVG so the README can link it),
-// and the link buttons.
-import { doc, label, esc, wrap, star, textWidth, icon, trace, T } from '../lib/svg.mjs';
+// section strips, link buttons and the footer.
+import { doc, label, esc, textWidth, icon, trace, T } from '../lib/svg.mjs';
 
-export function projectsHeader({ data, content }) {
-  const stars = data.repos.reduce((s, r) => s + r.stars, 0);
-  const body = [
-    label(26, 32, 'projects', 'gh repo list --pinned'),
-    `<text x="812" y="32" text-anchor="end" class="mute">${data.user.publicRepos} public repos · ${stars} stars</text>`,
-  ];
-  return doc({ h: 50, title: `projects: ${content.projects.map((p) => p.repo).join(', ')}`, body: body.join('\n') });
-}
-
-export function projectCard({ project: p, data, index }) {
-  const w = 412, h = 172;
-  const repo = data.repos.find((r) => r.name === p.repo) || { stars: 0 };
-  const body = [];
-
-  // repo glyph + name + pills
-  body.push(
-    `<rect x="22" y="23" width="11" height="14" rx="1.5" fill="none" stroke="${T.mute}" stroke-width="1.4"/>` +
-      `<line x1="25.5" y1="23" x2="25.5" y2="37" stroke="${T.mute}" stroke-width="1.4"/>`,
-    `<text x="42" y="35" font-size="15" class="red b">${esc(p.repo)}</text>`,
-  );
-  let px = 42 + textWidth(p.repo, 15) + 10;
-  const pill = (txt, color, dot) => {
-    const pw = textWidth(txt, 10) + (dot ? 22 : 14);
-    const out = `<rect x="${px}" y="21" width="${pw}" height="18" rx="9" fill="none" stroke="${color === T.blue ? '#1d3a4d' : T.line}"/>` +
-      (dot ? `<circle cx="${px + 9}" cy="30" r="2.5" fill="${color}" class="pulse"/>` : '') +
-      `<text x="${px + (dot ? 15 : 7)}" y="33.5" font-size="10" style="fill:${color}">${txt}</text>`;
-    px += pw + 6;
-    return out;
-  };
-  body.push(pill('Public', T.mute));
-  if (p.live) body.push(pill('live', T.blue, true));
-
-  // the three status pixels in the corner
-  [0, 1, 2].forEach((i) =>
-    body.push(`<rect x="${w - 52 + i * 10}" y="24" width="7" height="7" fill="${i === 2 ? T.ramp[1] : T.red}" class="sq" style="animation-delay:${(index * 0.3 + i * 0.4).toFixed(1)}s"/>`),
-  );
-
-  const lines = wrap(p.desc, 50, 3);
-  lines.forEach((line, i) =>
-    body.push(`<text x="22" y="${68 + i * 18}" font-size="12" class="dim in" style="animation-delay:${(0.15 + i * 0.08).toFixed(2)}s">${esc(line)}</text>`),
-  );
-  const ly = 68 + (lines.length - 1) * 18;
-  body.push(`<rect x="${22 + textWidth(lines.at(-1), 12) + 4}" y="${ly - 10}" width="7" height="13" fill="${T.red}" class="blink"/>`);
-
-  // footer: language, tags, stars
-  const fy = 146;
-  body.push(
-    `<circle cx="26" cy="${fy - 4}" r="4.5" fill="none" stroke="${T.red}" class="ping" style="animation-delay:${(index * 0.35).toFixed(2)}s"/>`,
-    `<circle cx="26" cy="${fy - 4}" r="4.5" fill="${T.red}"/><text x="37" y="${fy}" font-size="11.5">${esc(p.lang)}</text>`,
-  );
-  let tx = 37 + textWidth(p.lang, 11.5) + 14;
-  for (const t of p.tags) {
-    body.push(`<text x="${tx}" y="${fy}" font-size="10.5" class="mute">${esc(t)}</text>`);
-    tx += textWidth(t, 10.5) + 12;
-  }
-  const sc = String(repo.stars);
-  if (repo.stars) body.push(star(w - 26 - textWidth(sc, 11.5) - 10, fy - 4, 6, T.pink), `<text x="${w - 22}" y="${fy}" text-anchor="end" font-size="11.5" class="sb">${sc}</text>`);
-
-  const tr = trace(w, h, -index * 1.7);
-  body.push(tr.el);
-  const css = [
-    `.sq{animation:sq 1.2s steps(1) infinite}`,
-    `@keyframes sq{50%{opacity:.2}}`,
-    `.pulse{animation:blink 1.6s steps(1) infinite}`,
-    `.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}`,
-    `@keyframes ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}`,
-    tr.css,
-  ].join('\n');
-  return doc({ w, h, title: `${p.repo}: ${p.desc} (${repo.stars} stars)`, css, body: body.join('\n') });
+export function stripCard({ name, cmd, right }) {
+  const body = [label(26, 32, name, cmd), `<text x="812" y="32" text-anchor="end" class="mute">${esc(right)}</text>`];
+  return doc({ h: 50, title: name, body: body.join('\n') });
 }
 
 export function linkCard({ link, data, icons }) {

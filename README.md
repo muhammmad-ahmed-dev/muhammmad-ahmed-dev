@@ -25,6 +25,20 @@
 </p>
 
 <p align="center">
+  <img src="assets/clients.svg" width="100%" alt="client work" />
+</p>
+
+<p align="center">
+  <a href="https://noblecorembs.com"><img src="assets/client-noblecore.svg" width="272" alt="NobleCoreMBS: Medical billing and revenue cycle company site for healthcare practices." /></a>
+  <a href="https://muhammadanss.com"><img src="assets/client-muhammadans.svg" width="272" alt="Muhammad Ans: Medical documentation and RCM freelancer, with a service plan builder." /></a>
+  <a href="https://revcareedge.com"><img src="assets/client-revcare.svg" width="272" alt="RevCare Edge: Live in the United States only. Every other country gets this screen." /></a>
+</p>
+
+<p align="center">
+  <img src="assets/projects.svg" width="100%" alt="projects" />
+</p>
+
+<p align="center">
   <a href="https://cipher-hall.vercel.app"><img src="assets/spotlight.svg" width="100%" alt="CipherHall, live at cipher-hall.vercel.app. Free security courses that run the attack first, explain why it works, then walk you through the fix." /></a>
 </p>
 
@@ -33,27 +47,32 @@
 </p>
 
 <p align="center">
-  <img src="assets/projects.svg" width="100%" alt="projects" />
+  <a href="https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA"><img src="assets/demo-aletheia.svg" width="100%" alt="ALETHEIA: A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/Cipher_Hall"><img src="assets/project-cipher-hall.svg" width="412" alt="Cipher_Hall: Free cybersecurity courses with quizzes, XP, verifiable certificates, an explainable recommender and an AI tutor." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/NanoOS-v3"><img src="assets/project-nanoos-v3.svg" width="412" alt="NanoOS-v3: A bare-metal 32-bit OS written from scratch: bootloader, cooperative multitasking kernel, drivers, shell and retro games." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/cerberus"><img src="assets/demo-cerberus.svg" width="100%" alt="CERBERUS: Scans a target you own: recon, ports, CVE lookup and web attacks, then writes the PDF report." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/ratekaropk"><img src="assets/project-ratekaropk.svg" width="412" alt="ratekaropk: Pakistan's first freelancer rate tool: benchmarked rates for 45+ skills, FBR tax calculator, AI-written proposals." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/DevScopeAI"><img src="assets/project-devscopeai.svg" width="412" alt="DevScopeAI: Security scanner for any GitHub repo: real-time static analysis, hardcoded-secret detection and git forensics." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/DevScopeAI"><img src="assets/demo-devscope.svg" width="100%" alt="DEVSCOPE: Paste a GitHub repo. It clones it, reads the code and git history, and scores the health." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/cerberus"><img src="assets/project-cerberus.svg" width="412" alt="cerberus: Automated vulnerability scanner: deep crawling, XSS / SQLi / RCE testing, CVE mapping and PDF audit reports." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/Edu-Verse"><img src="assets/project-edu-verse.svg" width="412" alt="Edu-Verse: Campus app for students, faculty, recruiters and admins: marketplace, lost & found, timetable, AI study planner." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/Quantum_Vault"><img src="assets/demo-quantum.svg" width="100%" alt="QUANTUM: Digital time capsules: seal a message today and it only opens on the date you picked." /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/pathfinding-game"><img src="assets/project-pathfinding-game.svg" width="412" alt="pathfinding-game: A C++ engine that draws A*, Dijkstra and BFS as they search, with maze generation and a quadtree spatial index." /></a>
-  <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/project-masmgen-labmaster.svg" width="412" alt="MasmGen-LabMaster: Plain-English lab prompts in, ready-to-compile .asm files out, for Irvine32 and Irvine64. Runs fully offline." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/pathfinding-game"><img src="assets/demo-pathfinding.svg" width="100%" alt="PATHFIND: Draw walls, pick a start and an end, then watch each algorithm hunt for the way through." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammmad-ahmed-dev/Edu-Verse"><img src="assets/demo-eduverse.svg" width="100%" alt="EDUVERSE: One campus app for everyone: timetable, lost & found, marketplace, placements, AI planner." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammmad-ahmed-dev/ratekaropk"><img src="assets/demo-ratekaro.svg" width="412" alt="ratekaropk: Freelance rates in Pakistan for 45+ skills, with an FBR tax calculator and AI-written proposals." /></a>
+  <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/demo-masmgen.svg" width="412" alt="MasmGen-LabMaster: Plain-English lab prompts in, ready-to-compile assembly files out." /></a>
 </p>
 
 <p align="center">
