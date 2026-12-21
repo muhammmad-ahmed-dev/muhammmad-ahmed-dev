@@ -2,12 +2,17 @@
 // colours and algorithms. Where a screen shows example data, the card says so.
 import { readFileSync } from 'node:fs';
 import { doc, esc, wrap, rng, monoWidth, n1, T } from '../lib/svg.mjs';
-import { U, space, clock, scene, enter, move, shift, still, INK, PALE, HOT } from '../lib/iso.mjs';
+import { U, space, clock, scene, enter, move, shift, still, shot, screen, deck, INK, PALE, HOT } from '../lib/iso.mjs';
 import { SX, SY, SW, txt, box, stage } from '../lib/demo.mjs';
 
 const X = SX + 12, row = (r) => SY + 18 + r * 14;
 const GREEN = '#5fe08a', RED = '#ff5c66', GREY = '#85858f', CYAN = '#6fd3ff', AMBER = '#f5b942';
 const BOLD = 'class="b"', END = 'text-anchor="end"', MID = 'text-anchor="middle"';
+// the app's own screen: slides in from `from`, leaves towards `to`
+const visit = (k, a, b, inner, { from, to, gone = false }) => {
+  const f = a > 0 ? [[0, `transform:${from};opacity:0`], [a, `transform:${from};opacity:0;${k.EASE}`], [a + 0.9, 'transform:none;opacity:1']] : [[0, 'transform:none;opacity:1']];
+  return `<g class="${k.key([...f, [b, `transform:none;opacity:1;${k.EASE}`], [b + 0.7, `transform:${to};opacity:0`], [k.loop, `transform:${to};opacity:0`]])}${gone ? ' gone' : ''}">${inner}</g>`;
+};
 const ring = (cx, cy, r, w, col, extra = '') =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" ${extra}/>`;
 
@@ -53,8 +58,8 @@ export function aletheia(a) {
 // ---- Cerberus: the target as a rack. A scan ring drops past eight units; the broken one slides out.
 // Check names come from main.py, the target is an example.
 export function cerberus(a) {
-  const L = 18, g = space(286, 404), k = clock(L), st = stage(L), W = 196, D = 150, UH = 29, GAP = 5, N = 8;
-  const T0 = 2, DT = 1.25, zOf = (i) => (N - 1 - i) * (UH + GAP);
+  const L = 23, g = space(286, 404), k = clock(L), st = stage(L), W = 196, D = 150, UH = 29, GAP = 5, N = 8;
+  const T0 = 4.8, DT = 1.2, zOf = (i) => (N - 1 - i) * (UH + GAP);
   const checks = [['Host reachable', 'yes'], ['Open ports', '2'], ['CVE lookup', 'none'], ['Security headers', 'missing', 1], ['Admin panels', 'none'], ['XSS detection', 'vulnerable', 2], ['SQL injection', 'secure'], ['Directories', 'done']];
   const units = checks.map(([name, res, bad], i) => {
     const z = zOf(i), t = T0 + i * DT, far = bad === 2 ? -64 : bad ? -24 : 0, end = L - 0.6;
@@ -65,24 +70,24 @@ export function cerberus(a) {
   // findings, joined to their unit by a line
   const list = checks.map(([name, res, bad], i) => {
     const t = T0 + i * DT + 0.1, [px, py] = g.P(W, D, zOf(i) + UH / 2), y = n1(118 + i * 31.5), x = 610;
-    return k.show(t, L - 0.6, `<path d="M${n1(px + 4)} ${py}L${x - 34} ${y - 5}H${x - 10}" fill="none" stroke="${bad === 2 ? T.red : '#3a3a42'}" stroke-width="1.4"/><text x="${x}" y="${y}" font-size="14" class="dim">${name}</text><text x="816" y="${y}" text-anchor="end" font-size="14" class="b ${bad ? 'red' : ''}">${res}</text>`, { from: 'translateX(24px)' });
+    return k.show(t, 15.6, `<path d="M${n1(px + 4)} ${py}L${x - 34} ${y - 5}H${x - 10}" fill="none" stroke="${bad === 2 ? T.red : '#3a3a42'}" stroke-width="1.4"/><text x="${x}" y="${y}" font-size="14" class="dim">${name}</text><text x="816" y="${y}" text-anchor="end" font-size="14" class="b ${bad ? 'red' : ''}">${res}</text>`, { from: 'translateX(24px)', gone: true });
   }).join('');
   // the ring: back half behind the rack, front half before it
   const top = N * (UH + GAP) + 6, m = 13, ring = k.key([[0, 'transform:translateY(-30px);opacity:0'], [T0 - 0.8, `transform:translateY(-30px);opacity:0`], [T0 - 0.3, 'transform:none;opacity:1'], [T0 + (N - 1) * DT + 0.6, `transform:translateY(${top - UH / 2}px);opacity:1`], [T0 + N * DT + 0.4, `transform:translateY(${top}px);opacity:0`], [L, 'opacity:0']]);
   const arc = (pts, w) => `<g class="${ring} gone"><path d="M${pts.map((p) => g.P(...p, top).join(' ')).join('L')}" fill="none" stroke="${T.red}" stroke-width="${w}" stroke-linejoin="round"/></g>`;
   const back = arc([[-m, -m], [W + m, -m], [W + m, D + m]], 1.6), front = arc([[-m, -m], [-m, D + m], [W + m, D + m]], 2.6);
-  // the report comes out at the end
-  const sheet = k.show(13.4, L - 0.6, `<g transform="${g.wall(-218, 96, 132)}"><rect width="96" height="122" fill="${T.text}"/><text x="10" y="20" font-size="12.5" class="b" style="fill:${T.bg}">Audit report</text><rect x="10" y="30" width="76" height="5" fill="${T.red}"/>${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="10" y="${44 + i * 9}" width="${[76, 60, 70, 48, 74, 56][i]}" height="3.4" fill="#a9a8a4"/>`).join('')}<text x="10" y="113" font-size="11.5" class="b" style="fill:${T.bg}">PDF</text></g>`, { from: move(190, -20, 0), dur: 0.9 });
+  // its web app: the scan page at the start, the finished report out of the rack at the end
+  const app = visit(k, 0, 3.8, screen(436, 232, 420, 204, 'cerberus-scan.webp'), { to: move(-130, -30, 0), gone: true }) + visit(k, 15.9, L - 0.9, screen(436, 232, 420, 204, 'cerberus-report.webp'), { from: move(-150, -40, 0), to: move(110, 0, 0) });
   const cmd = `<g class="m">${txt(28, 182, '>', T.red, 11.5)}${st.typed(40, 182, 'main.py http://127.0.0.1:8080', 0.4, L, { size: 11.5, fill: T.text })}${st.typed(40, 199, '--profile aggressive', 1.3, L, { size: 11.5, fill: T.text })}</g>`;
   units.sort((p, q) => p.z - q.z);
-  return scene({ s: a.s, h: 492, css: [...k.css, ...st.css], art: sheet + back + units.map((u) => u.html).join('') + front + list + cmd, facts: null, dw: 252 });
+  return scene({ s: a.s, h: 492, css: [...k.css, ...st.css], art: back + units.map((u) => u.html).join('') + front + list + app + cmd, facts: null, dw: 252 });
 }
 
 // ---- DevScope AI: its own source as a city. One block per file, height is the file size (bytes from
 // the repo), red blocks are the analyzers. The scan passes over it in the app's four stages.
 export function devscope(a) {
   const files = JSON.parse(readFileSync(new URL('../data/devscope-files.json', import.meta.url), 'utf8'));
-  const L = 16, ROWS = 5, C = 36, g = space(52, 322), k = clock(L), T0 = 1.4, T1 = 9;
+  const L = 21, ROWS = 5, C = 36, g = space(52, 322), k = clock(L), S0 = 3.6, T0 = 4.6, T1 = 12;
   const max = Math.max(...Object.values(files).flat()), cols = [];
   let x = 0;
   const spans = Object.entries(files).map(([name, sizes]) => {
@@ -101,12 +106,14 @@ export function devscope(a) {
   const names = spans.map((s) => { const w = (s.to - s.from) * C; return `<g transform="${g.wall(s.from * C, DP + 6, -9)}"><rect y="4" width="${n1(w - 5)}" height="1.4" fill="${s.name === 'Analyzers' ? T.red : '#4a4a53'}"/><text x="0" y="20" font-size="${w < 60 ? 10.5 : 12.5}" class="${s.name === 'Analyzers' ? 'b' : 'dim'}">${s.name}</text></g>`; }).join('');
   const go = k.key([[0, 'transform:none;opacity:0'], [T0 - 0.1, 'transform:none;opacity:0'], [T0, 'transform:none;opacity:1'], [T1, `transform:${move(WD + 8)};opacity:1`], [T1 + 0.3, `transform:${move(WD + 8)};opacity:0`], [L, 'opacity:0']]);
   const beam = `<g class="${go} gone">${g.face(g.d([0, -12, 0], [0, DP + 12, 0], [0, DP + 12, 150], [0, -12, 150]), T.red, `fill-opacity=".13" stroke="${T.red}" stroke-width="1.6"`)}</g>`;
-  const steps = ['Clone', 'Static review', 'Deep review', 'Report'], sw = (T1 - 0.4) / 4;
+  const steps = ['Clone', 'Static review', 'Deep review', 'Report'], sw = (T1 - S0) / 4;
   const bar = steps.map((s, i) => {
-    const px = 28 + i * 108, c = k.key([[0, 'transform:scaleX(0)'], [0.4 + i * sw, 'transform:scaleX(0)'], [0.4 + (i + 1) * sw, 'transform:scaleX(1)'], [L - 0.8, 'transform:scaleX(1)'], [L - 0.5, 'transform:scaleX(0)'], [L, 'transform:scaleX(0)']]);
+    const px = 28 + i * 108, c = k.key([[0, 'transform:scaleX(0)'], [S0 + i * sw, 'transform:scaleX(0)'], [S0 + (i + 1) * sw, 'transform:scaleX(1)'], [L - 0.8, 'transform:scaleX(1)'], [L - 0.5, 'transform:scaleX(0)'], [L, 'transform:scaleX(0)']]);
     return `<rect x="${px}" y="456" width="100" height="3" fill="#2f2f36"/><rect x="${px}" y="456" width="100" height="3" fill="${T.red}" class="${c}" style="transform-origin:${px}px 0"/><text x="${px}" y="477" font-size="13" class="dim">${s}</text>`;
   }).join('');
-  return scene({ s: a.s, h: 502, css: k.css, art: ground + city.join('') + names + beam + bar, facts: null, dw: 330 });
+  // its own pages: the landing page first, the report once the scan is through
+  const app = visit(k, 0, 3, screen(372, 212, 470, 228, 'devscope-home.webp'), { to: move(150, 0, 0), gone: true }) + visit(k, T1 + 0.5, L - 0.9, screen(372, 212, 470, 228, 'devscope-report.webp'), { from: move(0, 0, -90), to: move(150, 0, 0) });
+  return scene({ s: a.s, h: 502, css: k.css, art: ground + city.join('') + names + beam + app + bar, facts: null, dw: 330 });
 }
 
 // ---- Quantum Vault: a letter goes into a box, the box counts down, then gives it back.
@@ -135,8 +142,10 @@ export function quantum(a) {
     return g.box(px - 6, BY - 6, -6, BW + 12, BW + 12, 6, { top: '#131317', front: '#1d1d22', side: '#17171b', line: '#2c2c33' }) + (hit ? g.rise(`q${i}`, px, BY, 0, BW, BW, h, i ? HOT : PALE, cl) : '') +
       `<g class="m"><text x="${lx}" y="${ly}" text-anchor="middle" font-size="13.5" class="b">|${s}&gt;</text></g>` + k.show(12.6, end, `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="13" class="${hit ? 'b' : 'mute'}">${hit ? '~50%' : '0%'}</text>`);
   }).join('');
+  // its sign-in page stands there until the pair is measured
+  const door = visit(k, 0, 10.2, screen(438, 208, 330, 212, 'quantum-login.webp'), { to: move(170, 0, 0), gone: true });
   const cap = `<text x="816" y="58" text-anchor="end" font-size="14" class="b">Bell pair on Qiskit</text><text x="816" y="77" text-anchor="end" font-size="13" class="dim">H, then CNOT, 1,024 shots</text>`;
-  return scene({ s: a.s, h: 476, css: [...k.css, ...st.css], art: enter(0.05, orbit) + behind + pit + letter + shell + signs + before + enter(0.3, bars) + cap, facts: null, dw: 300 });
+  return scene({ s: a.s, h: 476, css: [...k.css, ...st.css], art: enter(0.05, orbit) + behind + pit + letter + shell + signs + before + k.show(10.3, L - 0.2, bars, { from: 'none' }) + door + cap, facts: null, dw: 300 });
 }
 
 // ---- pathfinding: the searches are really run here, on the app's 60x40 grid and colours
@@ -279,35 +288,26 @@ export function eduverse(a) {
   return scene({ s: a.s, h: 500, css: [...st.css, ...k.css], art: home + detail + inbox + fly, dw: 420 });
 }
 
-// ---- RateKaro: web-dev benchmark and tax slabs from lib/rateData.ts and lib/taxCalculator.ts
-const SLABS = [[0, 6e5, 0, 0], [600001, 12e5, 0.05, 0], [1200001, 24e5, 0.1, 3e4], [2400001, 36e5, 0.15, 15e4], [3600001, 6e6, 0.2, 33e4], [6000001, Infinity, 0.25, 81e4]];
-const yearlyTax = (income) => {
-  const [min, , rate, fixed] = SLABS.find(([, max]) => income <= max);
-  return rate ? Math.round(fixed + (income - min + 1) * rate) : 0;
-};
 const small = ({ s, h, css, art, defs = '' }) => doc({
   w: 412, h, title: `${s.title}: ${s.desc}`, css: [still, ...css].join('\n'), defs,
   body: `${art}<text x="21" y="46" font-size="27" class="x" letter-spacing="-.5">${esc(s.title)}</text>` + wrap(s.desc, 372, 14.5, 2).map((l, i) => `<text x="22" y="${70 + i * 19}" font-size="14.5" class="dim">${esc(l)}</text>`).join('') +
     `<text x="22" y="${h - 20}" font-size="12.5" class="mute">${esc(s.tags)}</text>`,
 });
 
+// ---- RateKaro: pages of the live site, one falls away and the next steps forward
 export function ratekaro(a) {
-  const L = 15, g = space(52, 273), k = clock(L), S = 0.21, B = 58, GAP = 112;
-  const money = (n) => Math.round(n).toLocaleString('en-US');
-  const levels = [['Junior', 35, 80], ['Mid', 80, 180], ['Senior', 150, 400]];
-  const art = levels.map(([n, lo, hi], i) => {
-    const f = i * 5, t = f + 4.8, x = i * GAP, mid = ((lo + hi) / 2) * 1000, z0 = lo * S, h = (hi - lo) * S;
-    const up = k.key([[0, 'transform:none'], [f, `transform:none;${k.EASE}`], [f + 0.6, 'transform:translateY(-10px)'], [t, `transform:translateY(-10px);${k.EASE}`], [Math.min(L, t + 0.2), 'transform:none'], [L, 'transform:none']]);
-    const [tx, ty] = g.P(x + B / 2, B / 2, hi * S + 29);
-    // what nobody pays is a thin post, the going rate is the block on it
-    return { x, html: enter(0.1 + i * 0.15, g.box(x - 7, -7, -6, B + 14, B + 14, 6, { top: '#131317', front: '#1d1d22', side: '#17171b', line: '#2c2c33' }) + g.box(x + B / 2 - 5, B / 2 - 5, 0, 10, 10, z0, { top: '#4a4a53', front: '#4a4a53', side: '#33333a', line: '' }) +
-      `<g class="${up}">${g.box(x, 0, z0, B, B, h)}${k.show(f, t, g.box(x, 0, z0, B, B, h, HOT), { from: 'none', dur: 0.2, gone: i < 2 })}</g>` +
-      `<g transform="${g.wall(x - 7, B + 7, -4)}"><text x="2" y="20" font-size="13.5" class="b">${n}</text></g>`) +
-      k.show(f + 0.2, t, `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="17" class="x">${lo}k - ${hi}k</text>`, { gone: i < 2 }) +
-      k.show(f + 0.5, t, `<text x="22" y="336" font-size="13.5" class="dim">On ${money(mid)} PKR a month, tax is</text><text x="390" y="336" text-anchor="end" font-size="13.5" class="b">${money(yearlyTax(mid * 12) / 12)}</text>`, { gone: i < 2 }) +
-      k.show(f + 0.9, t, `<text x="22" y="357" font-size="13.5" class="dim">As a registered PSEB exporter, 0.25%</text><text x="390" y="357" text-anchor="end" font-size="13.5" class="b red">${money((mid * 12 * 0.0025) / 12)}</text>`, { gone: i < 2 }) };
-  }).sort((p, q) => q.x - p.x).map((b) => b.html).join('');
-  return small({ ...a, h: 404, css: k.css, art });
+  const N = 5, STEP = 3.6, X = 36, Y = 122, W = 340, BAR = 21, IH = n1((W * 433) / 680), H = BAR + IH, k = clock(N * STEP);
+  const pose = (r) => {
+    if (r < 0) return `matrix(1.05,0,-.6,.02,${n1(X + H * 0.6 - 8)},${n1(Y + H + 6)})`;
+    const q = 0.92 ** r;
+    return `matrix(${q.toFixed(3)},0,0,${q.toFixed(3)},${n1(X + (W * (1 - q)) / 2)},${Y - r * 9})`;
+  };
+  const art = deck({
+    k, n: N, step: STEP, slide: 0.85, wait: 2, pose, shade: (r) => (r <= 0 ? 0 : 0.3 + r * 0.15),
+    panel: (i) => `<rect width="${W}" height="${H}" fill="#1d1d22"/><text x="11" y="15" font-size="12.5" class="dim">${esc(a.s.host)}</text><svg y="${BAR}" width="${W}" height="${IH}" viewBox="0 ${n1(i * IH)} ${W} ${IH}"><use href="#pages"/></svg>`,
+    dim: (c, o) => `<rect width="${W}" height="${H}" fill="#000" class="${c}" opacity="${o}"/><rect x=".5" y=".5" width="${W - 1}" height="${n1(H - 1)}" fill="none" stroke="#4a4a53"/>`,
+  });
+  return small({ ...a, h: 404, css: k.css, defs: `<image id="pages" href="${shot('ratekaro.webp')}" width="${W}" height="${n1(IH * N)}" preserveAspectRatio="none"/>`, art });
 }
 
 // ---- MasmGen: the prompt on the upper sheet, the FindMaxMark routine it turns into on the lower one
@@ -328,24 +328,26 @@ export function masmgen(a) {
   return small({ ...a, h: 404, css: [...st.css, ...k.css], art });
 }
 
-// ---- client sites: the real page scrolls in a window that turns as it goes
+// ---- client sites: the real homepage, section by section, in a window that turns as it goes
 export function clientCard({ c }) {
-  const w = 264, h = 376, fw = 236, bar = 24, fh = 258, PH = bar + fh, L = 30, k = clock(L);
-  const img = readFileSync(new URL(`../data/${c.image}`, import.meta.url)).toString('base64');
-  const ih = (fw * c.size[1]) / c.size[0], go = ih - fh;
-  const FLAT = 'matrix(1,0,0,1,14,14)', LEFT = 'matrix(.74,-.17,.2,.83,24,54)', RIGHT = 'matrix(.74,.17,-.2,.83,68,16)';
-  const E = k.EASE, turn = k.key([[0, `transform:${LEFT}`], [2, `transform:${LEFT};${E}`], [3.4, `transform:${FLAT}`], [11, `transform:${FLAT};${E}`], [12.6, `transform:${RIGHT}`], [18, `transform:${RIGHT};${E}`], [19.6, `transform:${FLAT}`], [27, `transform:${FLAT};${E}`], [28.6, `transform:${LEFT}`], [L, `transform:${LEFT}`]]);
-  const roll = k.key([[0, 'transform:none'], [3.2, 'transform:none;animation-timing-function:ease-in-out'], [20, `transform:translateY(${n1(-go)}px)`], [24, `transform:translateY(${n1(-go)}px);animation-timing-function:ease-in-out`], [28.5, 'transform:none'], [L, 'transform:none']]);
+  const w = 264, h = 376, fw = 236, bar = 24, fh = 258, PH = bar + fh, HOLD = 2.3, STEP = 3;
+  const ih = (fw * c.size[1]) / c.size[0], go = ih - fh, n = Math.ceil(go / fh - 0.05);
+  // stops down the page; after the last one its top comes round again
+  const stops = [...Array.from({ length: n + 1 }, (_, i) => (go * i) / n), ih], k = clock((n + 1) * STEP), z = clock(30);
+  const roll = k.key(stops.flatMap((y, i) => { const at = `transform:translateY(${n1(-y)}px)`; return i > n ? [[i * STEP, at]] : [[i * STEP, at], [i * STEP + HOLD, `${at};${k.EASE}`]]; }));
+  const FLAT = 'matrix(1,0,0,1,14,14)', LEFT = 'matrix(.74,-.17,.2,.83,24,54)', RIGHT = 'matrix(.74,.17,-.2,.83,68,16)', E = z.EASE;
+  const way = (left, flat, right) => z.key([[0, left], [2, `${left};${E}`], [3.4, flat], [11, `${flat};${E}`], [12.6, right], [17, `${right};${E}`], [18.6, flat], [27, `${flat};${E}`], [28.6, left], [30, left]], 'linear', 'z');
+  const turn = way(...[LEFT, FLAT, RIGHT].map((m) => `transform:${m}`));
   // empty sheets fan out behind the window while it is turned
-  const fan = (q) => { const at = (s) => `transform:translate(${n1(s * q * 9)}px,${-q * 8}px);opacity:${1 - q * 0.25}`, off = 'transform:none;opacity:0'; return k.key([[0, at(-1)], [2, `${at(-1)};${E}`], [3.4, off], [11, `${off};${E}`], [12.6, at(1)], [18, `${at(1)};${E}`], [19.6, off], [27, `${off};${E}`], [28.6, at(-1)], [L, at(-1)]]); };
+  const fan = (q) => { const at = (s) => `transform:translate(${n1(s * q * 9)}px,${-q * 8}px);opacity:${1 - q * 0.25}`; return way(at(-1), 'transform:none;opacity:0', at(1)); };
   const body = [
     `<g class="drop"><g class="${turn}" transform="${FLAT}">`,
     ...[3, 2, 1].map((q) => `<rect width="${fw}" height="${PH}" fill="#141418" stroke="#4a4a53" class="${fan(q)}"/>`),
     `<rect width="${fw}" height="${bar}" fill="#1d1d22"/><text x="10" y="16.5" font-size="12.5" class="dim">${esc(c.host)}</text>`,
-    `<svg y="${bar}" width="${fw}" height="${fh}"><rect width="${fw}" height="${fh}" fill="${c.bg}"/><image href="data:image/webp;base64,${img}" width="${fw}" height="${n1(ih)}" class="${roll}"/></svg>`,
+    `<svg y="${bar}" width="${fw}" height="${fh}"><rect width="${fw}" height="${fh}" fill="${c.bg}"/><g class="${roll}"><use href="#page"/><use href="#page" y="${n1(ih)}"/></g></svg>`,
     `<rect x=".5" y=".5" width="${fw - 1}" height="${PH - 1}" fill="none" stroke="#4a4a53"/></g></g>`,
     `<text x="14" y="327" font-size="19" class="x" letter-spacing="-.3">${esc(c.name)}</text>`,
     ...wrap(c.desc, fw, 13.5, 2).map((l, i) => `<text x="14" y="${346 + i * 17}" font-size="13.5" class="dim">${esc(l)}</text>`),
   ];
-  return doc({ w, h, title: `${c.name}: ${c.desc}`, css: [still, ...k.css].join('\n'), body: body.join('\n') });
+  return doc({ w, h, title: `${c.name}: ${c.desc}`, css: [still, ...k.css, ...z.css].join('\n'), defs: `<image id="page" href="${shot(c.image)}" width="${fw}" height="${n1(ih)}"/>`, body: body.join('\n') });
 }

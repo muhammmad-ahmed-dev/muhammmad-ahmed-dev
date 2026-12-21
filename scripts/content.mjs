@@ -47,19 +47,19 @@ export const demos = [
     notes: ['My part: evidence acquisition', 'C11, Qt 6, SQLite, Linux 6.12'],
   },
   {
-    draw: 'cerberus', repo: 'cerberus', title: 'Cerberus', cmd: 'vulnerability scanner', right: 'Shown: an example scan',
+    draw: 'cerberus', repo: 'cerberus', title: 'Cerberus', cmd: 'vulnerability scanner', right: 'Rack: an example. Screens: the app',
     desc: 'Scans a target you own: recon, ports, CVE lookup and web attacks, then writes the PDF report.',
     facts: [['18', 'scanner files'], ['5', 'scan profiles'], ['4', 'extra tools'], ['PDF', 'audit report']],
     notes: ['Python workers, Blazor UI', 'Only for authorized targets'],
   },
   {
-    draw: 'devscope', repo: 'DevScopeAI', title: 'DevScope AI', cmd: 'static analysis', right: 'City: its own files, height is size',
+    draw: 'devscope', repo: 'DevScopeAI', title: 'DevScope AI', cmd: 'static analysis', right: 'City: its own files. Screens: the app',
     desc: 'Paste a GitHub repo. It clones it, reads the code and git history, and scores the health.',
     facts: [['13', 'analyzers'], ['12.8k', 'lines C# / Razor'], ['4', 'pipeline stages'], ['PDF', '+ CSV export']],
     notes: ['.NET 10, Blazor, Supabase', 'Secrets, taint, git forensics'],
   },
   {
-    draw: 'quantum', repo: 'Quantum_Vault', title: 'Quantum Vault', cmd: 'time capsules', right: 'Shown: an example capsule',
+    draw: 'quantum', repo: 'Quantum_Vault', title: 'Quantum Vault', cmd: 'time capsules', right: 'Example capsule, real sign-in page',
     desc: 'Digital time capsules: seal a message today and it only opens on the date you picked.',
     facts: [['42', 'API routes'], ['5', 'capsule types'], ['1,024', 'shots per circuit'], ['live', 'chat']],
     notes: ['FastAPI, MongoDB, Redis', 'Circuits run on Qiskit'],
@@ -81,7 +81,7 @@ export const demos = [
 // half-width running cards
 export const minis = [
   {
-    draw: 'ratekaro', repo: 'ratekaropk', title: 'RateKaro', tags: 'Next.js, Supabase, OpenAI. Live at ratekaropk.vercel.app',
+    draw: 'ratekaro', repo: 'ratekaropk', title: 'RateKaro', host: 'ratekaropk.vercel.app', tags: 'Next.js, Supabase, OpenAI. Click to open the live site',
     desc: 'Freelance rates in Pakistan for 45+ skills, with an FBR tax calculator and AI-written proposals.',
   },
   {
@@ -93,11 +93,11 @@ export const minis = [
 // client sites. Images are captures of the public pages.
 export const clients = [
   {
-    id: 'noblecore', name: 'NobleCoreMBS', host: 'noblecorembs.com', image: 'client-noble.webp', size: [480, 1368], bg: '#fff', status: 'live',
+    id: 'noblecore', name: 'NobleCoreMBS', host: 'noblecorembs.com', image: 'client-noble.webp', size: [480, 4200], bg: '#fff', status: 'live',
     desc: 'Medical billing and revenue cycle company site for healthcare practices.',
   },
   {
-    id: 'muhammadans', name: 'Muhammad Ans', host: 'muhammadanss.com', image: 'client-anss.webp', size: [480, 1680], bg: '#050d16', status: 'live',
+    id: 'muhammadans', name: 'Muhammad Ans', host: 'muhammadanss.com', image: 'client-anss.webp', size: [480, 5250], bg: '#050d16', status: 'live',
     desc: 'Medical documentation and RCM freelancer, with a service plan builder.',
   },
   {

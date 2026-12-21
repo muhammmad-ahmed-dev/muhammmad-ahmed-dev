@@ -78,7 +78,7 @@ const readme = [
   block(link(`https://${s.host}`, img('spotlight.svg', `${s.title}, live at ${s.host}. ${s.desc}`))),
   block(link(repoUrl(n.repo), img('nanoos.svg', `${n.title}: ${n.desc}`))),
   ...content.demos.map((p) => block(link(p.url || repoUrl(p.repo), img(`demo-${p.draw}.svg`, `${p.title}: ${p.desc}`)))),
-  block(...content.minis.map((p) => link(repoUrl(p.repo), img(`demo-${p.draw}.svg`, `${p.title}: ${p.desc}`, 402)))),
+  block(...content.minis.map((p) => link(p.host ? `https://${p.host}` : repoUrl(p.repo), img(`demo-${p.draw}.svg`, `${p.title}: ${p.desc}`, 402)))),
   block(link(repoUrl(w.repo), img('workshop.svg', `In progress: ${w.title}. ${w.desc}`))),
   '### The last year',
   block(img('year.svg', `${calendar.summary.total} contributions in the last year, the hours I commit and the languages I use`)),

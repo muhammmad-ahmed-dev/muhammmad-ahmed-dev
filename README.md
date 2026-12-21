@@ -55,7 +55,7 @@ I build websites and apps for clients. To learn how computers really work, I als
 </p>
 
 <p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/ratekaropk"><img src="assets/demo-ratekaro.svg" width="402" align="top" alt="RateKaro: Freelance rates in Pakistan for 45+ skills, with an FBR tax calculator and AI-written proposals." /></a>
+  <a href="https://ratekaropk.vercel.app"><img src="assets/demo-ratekaro.svg" width="402" align="top" alt="RateKaro: Freelance rates in Pakistan for 45+ skills, with an FBR tax calculator and AI-written proposals." /></a>
   <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/demo-masmgen.svg" width="402" align="top" alt="MasmGen: Plain-English lab prompts in, ready-to-compile assembly files out." /></a>
 </p>
 

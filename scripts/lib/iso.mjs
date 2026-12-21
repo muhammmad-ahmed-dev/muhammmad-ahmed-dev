@@ -1,6 +1,7 @@
 // Drawing in depth with plain 2D transforms, so it also works inside <img>.
 // U runs along a sheet, V comes towards the viewer, z goes up. Everything that turns is
 // moved from one 2D matrix to another; nothing here needs CSS perspective.
+import { readFileSync } from 'node:fs';
 import { doc, esc, wrap, n1, T } from './svg.mjs';
 
 export const U = [0.9, -0.22], V = [0.52, 0.36];
@@ -62,6 +63,36 @@ export function clock(loop) {
     return `<g class="${key(f)}${gone ? ' gone' : ''}">${inner}</g>`;
   };
   return { css, key, show, pct, loop, EASE };
+}
+
+// an image from scripts/data, ready for href
+export const shot = (file) => `data:image/webp;base64,${readFileSync(new URL(`../data/${file}`, import.meta.url)).toString('base64')}`;
+
+// a thin screen standing in the scene, its top left corner at x, y
+export const screen = (x, y, w, h, file) => `<g transform="matrix(${U.join(' ')} 0 1 ${x} ${y})" stroke="#55555f" stroke-width=".8" stroke-linejoin="round"><path d="M0 0H${w}l-6-5H-6z" fill="#3a3a42"/><path d="M0 0l-6-5V${h - 5}L0 ${h}z" fill="#1d1d22"/><rect width="${w}" height="${h}" fill="#0c0c0f"/><image href="${shot(file)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect width="${w}" height="${h}" fill="none"/></g>`;
+
+// n panels taking turns in front. pose(r) is where a panel stands when r others are before it,
+// pose(-1) where it falls to; the next `wait` ones stay in sight behind it, darker by shade(r).
+export function deck({ k, n, step, slide, wait, pose, shade, panel, dim }) {
+  const vis = (r) => (r < 0 || r > wait ? 0 : 1), out = [];
+  for (let j = 0; j < n + wait; j++) {
+    const f = [], g = [];
+    for (let i = Math.max(0, j - wait - 1); i <= Math.min(n, j + 1); i++) {
+      const r = j - i, t = i * step, at = `transform:${pose(r)};opacity:${vis(r)}`;
+      f.push([t, at]);
+      g.push([t, `opacity:${shade(r)}`]);
+      if (i === n) continue;
+      f.push([t + step - slide, `${at};${r === 0 ? 'animation-timing-function:cubic-bezier(.6,0,.9,.5)' : k.EASE}`]);
+      g.push([t + step - slide, `opacity:${shade(r)}`]);
+      if (r === 0) f.push([t + step - slide + 0.45, `transform:${pose(-1)};opacity:0`]);
+    }
+    if (f[0][0] > 0) f.unshift([0, `transform:${pose(wait + 1)};opacity:0`]);
+    if (g[0][0] > 0) g.unshift([0, g[0][1]]);
+    for (const q of [f, g]) if (q[q.length - 1][0] < k.loop) q.push([k.loop, q[q.length - 1][1]]);
+    const r = Math.min(j, wait);
+    out.unshift(`<g class="${k.key(f)}${j > wait ? ' gone' : ''}" transform="${pose(r)}">${panel(j % n)}${dim(k.key(g), shade(r))}</g>`);
+  }
+  return out.join('');
 }
 
 export const still = `${ENTER}@media (prefers-reduced-motion:reduce){.gone{display:none}}`;
