@@ -2,98 +2,90 @@
 
 export const USER = 'muhammmad-ahmed-dev';
 
+// the cover. `covers` are the lines on the right, like on a magazine.
 export const hero = {
-  first: 'MUHAMMAD',
+  full: 'Muhammad Ahmed',
   name: 'AHMED',
-  role: 'full-stack developer & systems tinkerer',
-  lines: ['shopify · next.js · blazor · flutter', 'c++ · python · c# · x86 asm under the hood'],
-  location: 'islamabad, pakistan',
-  school: 'cs @ air university',
-  host: 'ahmed@islamabad',
-  service: 'cipherhall.service',
-  serviceNote: 'red team vs blue team',
+  role: ['Full-stack developer', 'Islamabad, Pakistan'],
+  covers: [['3 client sites', 'live in production'], ['A 32-bit OS', 'in x86 assembly'], ['60 free courses', 'on cybersecurity']],
 };
 
-// about card = a git log over these repos. Each line gets that repo's latest SHA and date,
-// newest first, so whatever was pushed last sits at HEAD.
+// plain text under the cover, so it can be read, searched and translated
+export const intro = 'I build websites and apps for clients. To learn how computers really work, I also write the low-level parts: an operating system in assembly, a disk forensics tool, a vulnerability scanner. I study computer science at Air University.';
+
+// repos to read commits from: hours for the activity card, latest push for the journey card
 export const log = [
-  { repo: 'Cipher_Hall', as: 'cipherhall', msg: 'hands-on cybersecurity courses, red team vs blue team' },
-  { repo: 'elevate-ui', as: 'elevate-ui', msg: 'closed-loop visual feedback that refines a UI pass by pass' },
-  { repo: 'cerberus', as: 'cerberus', msg: 'crawl, inject, map CVEs, export a PDF audit report' },
-  { repo: 'MasmGen-LabMaster', as: 'masmgen', msg: 'plain english in, runnable MASM / Irvine32 labs out' },
-  { repo: 'NanoOS-v3', as: 'nanoos-v3', msg: 'a 32-bit OS from the bootloader up, in x86 assembly' },
-  { repo: 'ratekaropk', as: 'ratekaropk', msg: 'market rates for 45+ freelance skills in pakistan' },
-  { repo: 'DevScopeAI', as: 'devscopeai', msg: 'static analysis, secret scanning and git forensics' },
-  { repo: 'Edu-Verse', as: 'edu-verse', msg: 'flutter + firebase campus app for four user roles' },
-  { repo: 'pathfinding-game', as: 'pathfinding', msg: 'A*, dijkstra and quadtrees, drawn live in C++ / SFML' },
+  { repo: 'Cipher_Hall', as: 'CipherHall' },
+  { repo: 'elevate-ui', as: 'elevate-ui' },
+  { repo: 'cerberus', as: 'Cerberus' },
+  { repo: 'MasmGen-LabMaster', as: 'MasmGen' },
+  { repo: 'NanoOS-v3', as: 'NanoOS' },
+  { repo: 'ratekaropk', as: 'RateKaro' },
+  { repo: 'DevScopeAI', as: 'DevScope AI' },
+  { repo: 'Edu-Verse', as: 'EduVerse' },
+  { repo: 'pathfinding-game', as: 'Pathfinding' },
 ];
 
-// the first commit on this account (portfolio-website2)
-export const root = { sha: 'cc7d779', date: '2025-08-07', msg: 'first portfolio site, plain html + css' };
-
-export const stack = [
-  { dir: 'web/', items: ['typescript', 'javascript', 'react', 'nextdotjs', 'nodedotjs', 'nestjs', 'tailwindcss', 'shopify'] },
-  { dir: 'apps/', items: ['flutter', 'dart', 'firebase', 'supabase', 'blazor', 'dotnet', 'postgresql'] },
-  { dir: 'systems/', items: ['cplusplus', 'csharp', 'python', 'asm', 'qt', 'linux', 'sfml'] },
+// the stack, top to bottom. `code` names an excerpt in data/layers.json, copied from `file`.
+export const layers = [
+  { name: 'The browser', tools: ['Client sites, Tailwind, Shopify'] },
+  { name: 'TypeScript', tools: ['React, Next.js, Node.js, NestJS,', 'Supabase, Postgres'], code: 'ts', file: 'ratekaropk/lib/marketRates.ts' },
+  { name: 'Dart', tools: ['Flutter, Firebase'], code: 'dart', file: 'Edu-Verse/lib/timetable/timetable_service.dart' },
+  { name: 'C# and Python', tools: ['.NET, Blazor, FastAPI'], code: 'cs', file: 'DevScopeAI/Services/StaticAnalysisEngine.cs' },
+  { name: 'C++', tools: ['Linux, Qt, SFML'], code: 'cpp', file: 'pathfinding-game/src/Pathfinder.cpp' },
+  { name: 'x86 assembly', tools: ['NASM, MASM, no libraries'], code: 'asm', file: 'NanoOS-v3/Apps/shell.asm' },
 ];
-
-export const stackLabels = {
-  typescript: 'TypeScript', javascript: 'JavaScript', react: 'React', nextdotjs: 'Next.js', nodedotjs: 'Node.js',
-  nestjs: 'NestJS', tailwindcss: 'Tailwind', shopify: 'Shopify', flutter: 'Flutter', dart: 'Dart',
-  firebase: 'Firebase', supabase: 'Supabase', blazor: 'Blazor', dotnet: '.NET', postgresql: 'Postgres',
-  cplusplus: 'C++', csharp: 'C#', python: 'Python', asm: 'x86 asm', qt: 'Qt', linux: 'Linux', sfml: 'SFML',
-};
 
 // running project cards, in page order. `draw` names the screen in cards/demos.mjs.
 // Counts come from the repos: wc -l, files under module/ and Analyzers/, route decorators.
 export const demos = [
   {
-    draw: 'aletheia', repo: 'aletheia', url: 'https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA', title: 'ALETHEIA',
-    cmd: 'forensic workstation', right: 'output of a real run',
+    draw: 'aletheia', repo: 'aletheia', url: 'https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA', title: 'Aletheia',
+    cmd: 'forensic workstation', right: 'Screen: output of a real run',
     desc: 'A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte.',
     facts: [['7,124', 'lines of C / C++'], ['1.4x', 'faster verify'], ['3', 'xv6 syscalls'], ['3', 'developers']],
-    notes: ['mine: evidence acquisition', 'C11 · Qt 6 · SQLite · linux 6.12'],
+    notes: ['My part: evidence acquisition', 'C11, Qt 6, SQLite, Linux 6.12'],
   },
   {
-    draw: 'cerberus', repo: 'cerberus', title: 'CERBERUS', cmd: 'vulnerability scanner', right: 'example scan',
+    draw: 'cerberus', repo: 'cerberus', title: 'Cerberus', cmd: 'vulnerability scanner', right: 'Screen: example scan',
     desc: 'Scans a target you own: recon, ports, CVE lookup and web attacks, then writes the PDF report.',
     facts: [['18', 'scanner files'], ['5', 'scan profiles'], ['4', 'extra tools'], ['PDF', 'audit report']],
-    notes: ['Python workers + Blazor UI', 'only for authorized targets'],
+    notes: ['Python workers, Blazor UI', 'Only for authorized targets'],
   },
   {
-    draw: 'devscope', repo: 'DevScopeAI', title: 'DEVSCOPE', cmd: 'static analysis', right: 'example scan',
+    draw: 'devscope', repo: 'DevScopeAI', title: 'DevScope AI', cmd: 'static analysis', right: 'Screen: example scan',
     desc: 'Paste a GitHub repo. It clones it, reads the code and git history, and scores the health.',
     facts: [['13', 'analyzers'], ['12.8k', 'lines C# / Razor'], ['4', 'pipeline stages'], ['PDF', '+ CSV export']],
-    notes: ['.NET 10 · Blazor · Supabase', 'secrets, taint, git forensics'],
+    notes: ['.NET 10, Blazor, Supabase', 'Secrets, taint, git forensics'],
   },
   {
-    draw: 'quantum', repo: 'Quantum_Vault', title: 'QUANTUM', cmd: 'time capsules', right: 'example capsule',
+    draw: 'quantum', repo: 'Quantum_Vault', title: 'Quantum Vault', cmd: 'time capsules', right: 'Screen: example capsule',
     desc: 'Digital time capsules: seal a message today and it only opens on the date you picked.',
     facts: [['42', 'API routes'], ['5', 'capsule types'], ['1,024', 'shots per circuit'], ['live', 'chat']],
-    notes: ['FastAPI · MongoDB · Redis', 'circuits run on qiskit'],
+    notes: ['FastAPI, MongoDB, Redis', 'Circuits run on Qiskit'],
   },
   {
-    draw: 'pathfinding', repo: 'pathfinding-game', title: 'PATHFIND', cmd: 'A* vs BFS vs DFS', right: 'real searches, same map',
+    draw: 'pathfinding', repo: 'pathfinding-game', title: 'Pathfinding', cmd: 'A* vs BFS vs DFS', right: 'Screen: real searches, same map',
     desc: 'Draw walls, pick a start and an end, then watch each algorithm hunt for the way through.',
     facts: [['2,588', 'lines of C++'], ['4', 'searches'], ['3', 'maze generators'], ['60x40', 'grid']],
-    notes: ['C++ · SFML · quadtree', 'semester project'],
+    notes: ['C++, SFML, quadtree', 'Semester project'],
   },
   {
-    draw: 'eduverse', repo: 'Edu-Verse', title: 'EDUVERSE', cmd: 'flutter run', right: 'example data',
+    draw: 'eduverse', repo: 'Edu-Verse', title: 'EduVerse', cmd: 'flutter run', right: 'Screen: example data',
     desc: 'One campus app for everyone: timetable, lost & found, marketplace, placements, AI planner.',
     facts: [['33k', 'lines of Dart'], ['4', 'user roles'], ['8', 'home modules'], ['push', 'notifications']],
-    notes: ['Flutter · Firebase · GetX', 'semester project'],
+    notes: ['Flutter, Firebase, GetX', 'Semester project'],
   },
 ];
 
 // half-width running cards
 export const minis = [
   {
-    draw: 'ratekaro', repo: 'ratekaropk', right: '', tags: 'Next.js · Supabase · OpenAI · ratekaropk.vercel.app',
+    draw: 'ratekaro', repo: 'ratekaropk', title: 'RateKaro', tags: 'Next.js, Supabase, OpenAI. Live at ratekaropk.vercel.app',
     desc: 'Freelance rates in Pakistan for 45+ skills, with an FBR tax calculator and AI-written proposals.',
   },
   {
-    draw: 'masmgen', repo: 'MasmGen-LabMaster', right: 'runs offline', tags: '.NET 10 · MASM · Irvine32 / Irvine64',
+    draw: 'masmgen', repo: 'MasmGen-LabMaster', title: 'MasmGen', tags: '.NET 10, MASM, Irvine32 and Irvine64. Runs offline',
     desc: 'Plain-English lab prompts in, ready-to-compile assembly files out.',
   },
 ];
@@ -118,40 +110,40 @@ export const clients = [
 // 57 endpoints from docs/API.md. The page image is one 1280x732 view per homepage
 // section, stacked; the header is separate because it stays put while the page scrolls.
 export const spotlight = {
-  repo: 'Cipher_Hall', title: 'CIPHERHALL', host: 'cipher-hall.vercel.app',
+  repo: 'Cipher_Hall', title: 'CipherHall', host: 'cipher-hall.vercel.app',
   head: 'cipherhall-head.webp', page: 'cipherhall-page.webp', frames: 13,
   desc: 'Free security courses that run the attack first, explain why it works, then walk you through the fix.',
   facts: [['60', 'courses'], ['1,866', 'lessons'], ['12', 'tracks'], ['57', 'API endpoints']],
-  notes: ['React 19 · NestJS · Postgres', 'course recommender + AI tutor', 'built by a team of 3'],
+  notes: ['React 19, NestJS, Postgres', 'Built by a team of three'],
 };
 
 // the NanoOS screen. Roles are the ones in the repo's README; line counts are wc -l over *.asm.
 export const nanoos = {
-  repo: 'NanoOS-v3', title: 'NANOOS',
+  repo: 'NanoOS-v3', title: 'NanoOS',
   desc: 'A 32-bit operating system with no C and no libraries. It boots from its own 512-byte boot sector.',
   facts: [['8,345', 'lines of x86 asm'], ['45', 'shell commands'], ['0', 'lines of C'], ['2', 'developers']],
-  notes: ['mine: the shell and the apps', "hanan's: the kernel and graphics"],
+  notes: ['My part: the shell and the apps', 'Kernel and graphics by Hannan'],
 };
 
 // in-progress card: phases as listed in the repo's README
 export const workshop = {
   repo: 'elevate-ui', title: 'elevate-ui',
   desc: 'AI agents write UIs that work but look off. Elevate renders the page, critiques it and checks every fix.',
-  steps: ['render', 'inspect', 'critique', 'patch', 'verify', 'rollback'],
-  phases: [['foundation', true], ['analysis & synthesis', true], ['mutation & safety loop', false], ['reporting & MCP', false]],
+  steps: ['Render', 'Inspect', 'Critique', 'Patch', 'Verify', 'Rollback'],
+  phases: [['Foundation', true], ['Analysis and synthesis', true], ['Mutation and safety loop', false], ['Reporting and MCP', false]],
 };
 
 // journey card: a repo's creation date comes from GitHub, the tag is what it was built with
 export const journey = [
-  { repo: 'portfolio-website2', as: 'first site', tag: 'html + css' },
-  { repo: 'pathfinding-game', as: 'pathfinding', tag: 'c++' },
-  { repo: 'Edu-Verse', as: 'edu-verse', tag: 'flutter' },
-  { repo: 'cerberus', as: 'cerberus', tag: 'python' },
-  { repo: 'DevScopeAI', as: 'devscopeai', tag: 'blazor' },
-  { repo: 'NanoOS-v3', as: 'nanoos', tag: 'x86 asm' },
-  { repo: 'ratekaropk', as: 'ratekaropk', tag: 'next.js' },
-  { repo: 'MasmGen-LabMaster', as: 'masmgen', tag: 'c#' },
-  { repo: 'elevate-ui', as: 'elevate-ui', tag: 'typescript' },
+  { repo: 'portfolio-website2', as: 'First site', tag: 'HTML' },
+  { repo: 'pathfinding-game', as: 'Pathfinding', tag: 'C++' },
+  { repo: 'Edu-Verse', as: 'EduVerse', tag: 'Flutter' },
+  { repo: 'cerberus', as: 'Cerberus', tag: 'Python' },
+  { repo: 'DevScopeAI', as: 'DevScope AI', tag: 'Blazor' },
+  { repo: 'NanoOS-v3', as: 'NanoOS', tag: 'x86' },
+  { repo: 'ratekaropk', as: 'RateKaro', tag: 'Next.js' },
+  { repo: 'MasmGen-LabMaster', as: 'MasmGen', tag: 'C#' },
+  { repo: 'elevate-ui', as: 'elevate-ui', tag: 'TypeScript' },
 ];
 
 export const timezone = { offset: 5, name: 'PKT' };

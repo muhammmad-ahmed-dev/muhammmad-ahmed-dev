@@ -1,13 +1,14 @@
 # portrait
 
-`scripts/data/portrait.json` is the pixel grid behind the hero portrait. It is made once from a photo,
+`scripts/data/portrait.json` holds the engraved lines of the hero portrait. It is made once from a photo,
 not on every build, because it needs OpenCV:
 
 ```sh
-pip install opencv-python-headless numpy pillow
-python scripts/tools/segment.py photo.jpg mask.png          # GrabCut: person vs background
-python scripts/tools/pixelize.py photo.jpg mask.png scripts/data/portrait.json preview.png \
-       106 30 250 96 8 0.0 1.6 0.45                         # crop x y size, grid, levels, sharpen, clahe, beard lift
+pip install opencv-python-headless numpy
+python scripts/tools/segment.py photo.jpg mask.png                      # GrabCut: person vs background
+python scripts/tools/engrave.py photo.jpg mask.png scripts/data/portrait.json
 ```
 
-The crop box, the eye and beard regions are tuned for the current profile photo.
+Each row is stored twice, facing the camera and turned a few degrees. The card moves between the two.
+
+`scripts/data/layers.json` holds short excerpts copied from the repos named in `content.layers`.

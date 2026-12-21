@@ -1,6 +1,6 @@
 // nanoos: an 80x25 text-mode screen that boots, runs `help`, then plays snake.
 // Strings and layout follow the OS itself (Apps/shell.asm); only the timing is mine.
-import { doc, label, esc, wrap, pixelTitle, trace, n1, T } from '../lib/svg.mjs';
+import { doc, esc, panel, n1, T } from '../lib/svg.mjs';
 import { pixelText } from '../lib/pixelfont.mjs';
 
 const VGA = { green: '#55ff55', cyan: '#55ffff', red: '#ff5555', yellow: '#ffff55', grey: '#aaaaaa', white: '#ffffff' };
@@ -25,8 +25,7 @@ const HELP = [
 
 export function nanoos({ content }) {
   const s = content.nanoos;
-  const H = 374;
-  const X = 26, Y = 52, SW = n1(80 * CW), SH = n1(25 * RH);
+  const X = 24, Y = 24, SW = n1(80 * CW), SH = n1(25 * RH);
   const at = (row, col) => [n1(X + 8 + col * CW), n1(Y + 8 + row * RH + 8.6)];
   const vt = (row, col, text, color, extra = '') => {
     const [x, y] = at(row, col);
@@ -39,7 +38,7 @@ export function nanoos({ content }) {
     const id = `w${n++}`;
     const frames = [[0, from === 0 ? 1 : 0], [pct(from), 1], [pct(to), to >= LOOP ? 1 : 0]];
     css.push(`.${id}{animation:${id} ${LOOP}s steps(1) infinite}@keyframes ${id}{${frames.map(([p, o]) => `${p}%{opacity:${o}}`).join('')}${to >= LOOP ? '' : '100%{opacity:0}'}}`);
-    return `<g class="${id}">${inner}</g>`;
+    return `<g class="${id}${to >= LOOP ? '' : ' gone'}">${inner}</g>`;
   };
   // text typed one character at a time, with a cursor at the end
   const typed = (row, col, text, from, speed = 0.16) =>
@@ -110,48 +109,15 @@ export function nanoos({ content }) {
       during(eat2, G1, vt(1, 2, 'Score: 2', 'red') + cell(50, 13, VGA.red)) +
       [0, 1, 2, 3, 4].map(seg).join('') + during(eat1, G1, seg(5)) + during(eat2, G1, seg(6)));
 
+  const FW = n1(SW + 16), FH = n1(SH + 16), H = Math.round(FH + 48), RX = X + FW + 24;
   const body = [
-    label(26, 32, 'nanoos', 'qemu-system-i386 -fda nanoos.img'),
-    `<text x="812" y="32" text-anchor="end" class="mute">bare metal · 80x25 text mode</text>`,
-    `<rect x="${X}" y="${Y}" width="${SW + 16}" height="${SH + 16}" rx="6" fill="#000"/>`,
-    `<g clip-path="url(#crt)">${chrome}<g class="st">${boot}${shell}</g><g>${game}</g>` +
-      `<rect x="${X}" y="${Y}" width="${SW + 16}" height="${SH + 16}" fill="url(#lines)"/>` +
-      `<rect x="${X}" y="${Y - 70}" width="${SW + 16}" height="70" fill="url(#roll)" class="roll"/></g>`,
-    `<rect x="${X}" y="${Y}" width="${SW + 16}" height="${SH + 16}" rx="6" fill="none" stroke="#2c2c34"/>`,
+    `<g class="m"><rect x="${X}" y="${Y}" width="${FW}" height="${FH}" rx="6" fill="#000"/>`,
+    `<g clip-path="url(#crt)">${chrome}<g class="st">${boot}${shell}</g><g>${game}</g></g></g>`,
+    `<rect x="${X}" y="${Y}" width="${FW}" height="${FH}" rx="6" fill="none" stroke="${T.line}"/>`,
+    panel({ x: RX, y: Y, w: 816 - RX, h: FH, ...s }),
   ];
-
-  // right column
-  const RX = X + SW + 16 + 22;
-  const title = pixelTitle(s.title, RX, Y + 2, 6.6);
-  body.push(title.el);
-  let y = Y + 72;
-  wrap(s.desc, 34, 4).forEach((l) => { body.push(`<text x="${RX}" y="${y}" class="dim">${esc(l)}</text>`); y += 18; });
-  y += 10;
-  s.facts.forEach(([num, what], i) => {
-    const fx = RX + (i % 2) * 132, fy = y + Math.floor(i / 2) * 50;
-    body.push(
-      `<line x1="${fx}" y1="${fy}" x2="${fx + 116}" y2="${fy}" stroke="${T.line}"/>`,
-      `<line x1="${fx}" y1="${fy}" x2="${fx + 116}" y2="${fy}" stroke="${T.red}" stroke-dasharray="24 116" class="run" style="animation-delay:${i * 0.45}s"/>`,
-      `<text x="${fx}" y="${fy + 24}" font-size="18" class="b">${esc(num)}</text>`,
-      `<text x="${fx}" y="${fy + 39}" font-size="10.5" class="mute">${esc(what)}</text>`,
-    );
-  });
-  y += 122;
-  s.notes.forEach((l) => { body.push(`<text x="${RX}" y="${y}" font-size="11.5" class="dim">${esc(l)}</text>`); y += 17; });
-  const tr = trace(840, H, -4, 10);
-  body.push(tr.el);
-
-  css.push(
-    `text[style]{font-variant-ligatures:none}`,
-    `.roll{animation:roll 6s linear infinite}@keyframes roll{to{transform:translateY(${SH + 90}px)}}`,
-    `.run{animation:run 3.6s linear infinite}@keyframes run{from{stroke-dashoffset:24}to{stroke-dashoffset:-116}}`,
-    // without animation only the last scene (snake) should show
-    `@media (prefers-reduced-motion:reduce){.st{display:none}}`,
-    title.css, tr.css,
-  );
-  const defs =
-    `<clipPath id="crt"><rect x="${X}" y="${Y}" width="${SW + 16}" height="${SH + 16}" rx="6"/></clipPath>` +
-    `<pattern id="lines" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity=".28"/></pattern>` +
-    `<linearGradient id="roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient>`;
+  // without animation only the last scene (snake) should show
+  css.push(`@media (prefers-reduced-motion:reduce){.st,.gone{display:none}}`);
+  const defs = `<clipPath id="crt"><rect x="${X}" y="${Y}" width="${FW}" height="${FH}" rx="6"/></clipPath>`;
   return doc({ h: H, title: `${s.title}: ${s.desc}`, css: css.join('\n'), defs, body: body.join('\n') });
 }

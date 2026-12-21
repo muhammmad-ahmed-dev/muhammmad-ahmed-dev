@@ -1,52 +1,33 @@
-// workshop: what is still being built. A packet runs the pipeline, the bar shows finished phases.
-import { doc, label, esc, wrap, textWidth, n1, T } from '../lib/svg.mjs';
+// workshop: what is still being built. One mark walks the loop, the bars show finished phases.
+import { doc, esc, wrap, n1, T } from '../lib/svg.mjs';
 
 export function workshop({ content }) {
   const s = content.workshop;
-  const H = 226;
-  const LOOP = 9;
+  const H = 236, Y = 132, X0 = 30, X1 = 810, LOOP = 12, k = s.steps.length;
   const done = s.phases.filter((p) => p[1]).length;
   const body = [
-    label(26, 32, 'in progress', s.title),
-    `<text x="812" y="32" text-anchor="end" class="mute">phase ${done} of ${s.phases.length} done</text>`,
+    `<text x="24" y="48" font-size="26" class="x" letter-spacing="-.4">${esc(s.title)}</text>`,
+    `<text x="816" y="48" text-anchor="end" font-size="14.5" class="dim">In progress, ${done} of ${s.phases.length} phases done</text>`,
+    ...wrap(s.desc, 792, 15.5, 1).map((l) => `<text x="24" y="76" font-size="15.5" class="dim">${esc(l)}</text>`),
+    `<line x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}" stroke="${T.line}" stroke-width="2"/>`,
   ];
-  wrap(s.desc, 110, 2).forEach((l, i) => body.push(`<text x="26" y="${60 + i * 18}" class="dim">${esc(l)}</text>`));
-
-  // pipeline
-  const k = s.steps.length, BW = 104, BH = 40, GAP = (786 - k * BW) / (k - 1), Y = 84;
-  const mid = Y + BH / 2, x = (i) => 26 + i * (BW + GAP);
-  const hit = (i) => ((x(i) + BW / 2 - 26) / 786) * LOOP * 0.8;
-  for (let i = 0; i < k - 1; i++)
-    body.push(`<line x1="${n1(x(i) + BW)}" y1="${mid}" x2="${n1(x(i + 1))}" y2="${mid}" stroke="${T.ramp[3]}" stroke-width="1.5" stroke-dasharray="3 3" class="dash"/>`);
-  // rollback loops back to render
-  const rx0 = n1(x(k - 1) + BW / 2), rx1 = n1(x(0) + BW / 2);
-  body.push(`<path d="M${rx0} ${Y + BH}v14H${rx1}v-14" fill="none" stroke="${T.ramp[3]}" stroke-width="1.5" stroke-dasharray="3 3" class="dash"/>`);
-  body.push(`<rect x="20" y="${mid - 5}" width="11" height="11" fill="${T.pink}" class="pk"/>`);
   s.steps.forEach((name, i) => {
+    const x = n1(X0 + ((X1 - X0) * i) / (k - 1)), a = i === 0 ? 'start' : i === k - 1 ? 'end' : 'middle';
     body.push(
-      `<rect x="${n1(x(i))}" y="${Y}" width="${BW}" height="${BH}" fill="${T.tile}" stroke="${T.line}" class="st" style="animation-delay:${hit(i).toFixed(2)}s"/>`,
-      `<text x="${n1(x(i) + BW / 2)}" y="${mid + 4}" text-anchor="middle" font-size="12.5" class="sb">${esc(name)}</text>`,
+      `<circle cx="${x}" cy="${Y}" r="5.5" fill="${T.bg}" stroke="${T.dim}" stroke-width="2"/>`,
+      `<text x="${i === 0 ? 24 : i === k - 1 ? 816 : x}" y="${Y - 17}" text-anchor="${a}" font-size="15.5" class="b">${esc(name)}</text>`,
     );
   });
-
-  // phases
-  const PW = (786 - 3 * 10) / 4, PY = 168;
+  body.push(`<circle cx="${X0}" cy="${Y}" r="5.5" fill="${T.red}" class="mk"/>`);
+  const PW = (792 - (s.phases.length - 1) * 12) / s.phases.length;
   s.phases.forEach(([name, ok], i) => {
-    const px = 26 + i * (PW + 10);
-    const blocks = Math.floor(PW / 9.45);
-    for (let b = 0; b < blocks; b++)
-      body.push(`<rect x="${n1(px + b * 9.45)}" y="${PY}" width="7.4" height="10" fill="${ok ? T.red : T.ramp[0]}"${ok ? ` class="bk" style="animation-delay:${(i * 0.9 + b * 0.045).toFixed(2)}s"` : ''}/>`);
+    const x = n1(24 + i * (PW + 12));
     body.push(
-      `<text x="${n1(px)}" y="${PY + 29}" font-size="11.5" class="${ok ? 'b' : 'dim'}">${esc(name)}</text>`,
-      `<text x="${n1(px)}" y="${PY + 44}" font-size="10.5" class="mute">${ok ? 'done' : 'planned'}</text>`,
+      `<rect x="${x}" y="176" width="${n1(PW)}" height="6" fill="${ok ? T.text : T.line}"/>`,
+      `<text x="${x}" y="203" font-size="13.5" class="${ok ? '' : 'mute'}">${esc(name)}</text>`,
     );
   });
-
-  const css = [
-    `.dash{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}`,
-    `.pk{animation:pk ${LOOP}s linear infinite}@keyframes pk{0%{transform:none;opacity:1}80%{transform:translateX(786px);opacity:1}81%,100%{transform:translateX(786px);opacity:0}}`,
-    `.st{animation:st ${LOOP}s ease-out infinite}@keyframes st{0%{fill:#4d1016;stroke:${T.red}}16%,100%{fill:${T.tile};stroke:${T.line}}}`,
-    `.bk{animation:bk 5s ease-in-out infinite}@keyframes bk{0%,14%,100%{opacity:1}6%{opacity:.3}}`,
-  ].join('\n');
-  return doc({ h: H, title: `in progress: ${s.title}, phase ${done} of ${s.phases.length} done. ${s.desc}`, css, body: body.join('\n') });
+  const stops = s.steps.map((_, i) => `${n1((i / k) * 100)}%,${n1(((i + 0.65) / k) * 100)}%{transform:translateX(${n1(((X1 - X0) * i) / (k - 1))}px)}`).join('');
+  const css = `.mk{animation:mk ${LOOP}s ease-in-out infinite}@keyframes mk{${stops}100%{transform:none}}`;
+  return doc({ h: H, title: `In progress: ${s.title}, ${done} of ${s.phases.length} phases done. ${s.desc}`, css, body: body.join('\n') });
 }

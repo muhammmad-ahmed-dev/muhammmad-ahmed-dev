@@ -1,7 +1,7 @@
 // The running project screens. Each one replays what the project really does: its own log lines,
 // colours and algorithms. Where a screen shows example data, the card says so.
 import { readFileSync } from 'node:fs';
-import { doc, esc, wrap, rng, trace, textWidth, n1, T } from '../lib/svg.mjs';
+import { doc, esc, wrap, rng, monoWidth, n1, T } from '../lib/svg.mjs';
 import { SX, SY, SW, SH, txt, box, stage, demoCard, miniCard } from '../lib/demo.mjs';
 
 const X = SX + 12, row = (r) => SY + 18 + r * 14;
@@ -63,7 +63,7 @@ export function cerberus(a) {
   const marks = [[0, 1.6, '0%'], [1.6, 3.4, '10%'], [3.4, 5.4, '30%'], [5.4, 8, '50%'], [8, 9.6, '60%'], [9.6, 11.4, '75%'], [11.4, 13, '90%'], [13, L, '100%']];
   const phases = [[0, 1.6, 'READY'], [1.6, 4.2, 'RECON'], [4.2, 7.2, 'PORTS + CVE'], [7.2, 13, 'WEB SCAN'], [13, L, 'DONE']];
   const rule = (r, s, from, col) =>
-    d(from, L, txt(px, row(r), s, col, 10.4, BOLD) + `<line x1="${n1(px + textWidth(s, 10.4) + 8)}" y1="${row(r) - 3.5}" x2="${right}" y2="${row(r) - 3.5}" stroke="${col}" stroke-opacity=".4"/>`);
+    d(from, L, txt(px, row(r), s, col, 10.4, BOLD) + `<line x1="${n1(px + monoWidth(s, 10.4) + 8)}" y1="${row(r) - 3.5}" x2="${right}" y2="${row(r) - 3.5}" stroke="${col}" stroke-opacity=".4"/>`);
   const ok = (r, s, from, res, col = GREEN) =>
     d(from, L, txt(px, row(r), '[+]', GREEN) + txt(px + 26, row(r), s) + txt(right, row(r), res, col, 10.4, `${END} ${BOLD}`));
   const screen =
@@ -318,29 +318,19 @@ export function masmgen(a) {
 }
 
 // ---- client sites: the real page scrolling in a browser frame
-export function clientCard({ c, index }) {
-  const w = 272, h = 382, fx = 16, fy = 16, fw = 240, bar = 20, fh = 250;
+export function clientCard({ c }) {
+  const w = 264, h = 368, fx = 14, fy = 14, fw = 236, bar = 24, fh = 252;
   const img = readFileSync(new URL(`../data/${c.image}`, import.meta.url)).toString('base64');
-  const ih = (fw * c.size[1]) / c.size[0], move = Math.max(0, ih - fh);
-  const tr = trace(w, h, -index * 2.1, 8);
+  const ih = (fw * c.size[1]) / c.size[0], move = ih - fh;
   const body = [
-    box(fx, fy, fw, bar + fh, T.tile, 'rx="7"'),
-    [0, 1, 2].map((i) => box(fx + 9 + i * 10, fy + 7, 6, 6, [T.red, T.ramp[4], T.ramp[2]][i])).join(''),
-    txt(fx + 46, fy + 13.5, c.host, T.dim, 9.6),
-    `<g clip-path="url(#v)">${box(fx, fy + bar, fw, fh, c.bg)}<image href="data:image/webp;base64,${img}" x="${fx}" y="${n1(fy + bar + (move ? 0 : (fh - ih) / 2))}" width="${fw}" height="${n1(ih)}"${move ? ' class="page"' : ''}/>` +
-      (move ? '' : box(fx, fy + bar - 40, fw, 40, 'url(#b)', 'class="beam"')) + `</g>`,
-    `<rect x="${fx}" y="${fy}" width="${fw}" height="${bar + fh}" rx="7" fill="none" stroke="#2c2c34"/>`,
-    `<text x="16" y="310" font-size="14" class="red b">${esc(c.name)}</text>`,
-    `<circle cx="${n1(w - 16 - textWidth(c.status, 10.5) - 9)}" cy="305.5" r="3" fill="${T.blue}" class="blink"/><text x="${w - 16}" y="309" font-size="10.5" text-anchor="end" class="blue">${c.status}</text>`,
-    ...wrap(c.desc, 33, 3).map((l, i) => `<text x="16" y="${330 + i * 16}" class="dim">${esc(l)}</text>`),
-    tr.el,
+    box(fx, fy, fw, bar + fh, T.tile, 'rx="6"'),
+    `<text x="${fx + 10}" y="${fy + 16}" font-size="12" class="dim">${esc(c.host)}</text>`,
+    `<g clip-path="url(#v)">${box(fx, fy + bar, fw, fh, c.bg)}<image href="data:image/webp;base64,${img}" x="${fx}" y="${fy + bar}" width="${fw}" height="${n1(ih)}" class="page"/></g>`,
+    `<rect x="${fx}" y="${fy}" width="${fw}" height="${bar + fh}" rx="6" fill="none" stroke="${T.line}"/>`,
+    `<text x="${fx}" y="316" font-size="19" class="x" letter-spacing="-.3">${esc(c.name)}</text>`,
+    ...wrap(c.desc, fw, 13.5, 3).map((l, i) => `<text x="${fx}" y="${337 + i * 17}" font-size="13.5" class="dim">${esc(l)}</text>`),
   ];
-  const css = [
-    `.page{animation:page ${Math.max(24, Math.round(move / 25))}s ease-in-out infinite}@keyframes page{0%,8%{transform:none}50%,58%{transform:translateY(${n1(-move)}px)}100%{transform:none}}`,
-    `.beam{animation:beam 4s linear infinite}@keyframes beam{to{transform:translateY(${fh + 40}px)}}`, tr.css,
-  ].join('\n');
-  const defs =
-    `<clipPath id="v"><rect x="${fx}" y="${fy + bar}" width="${fw}" height="${fh}"/></clipPath>` +
-    `<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4caf6a" stop-opacity="0"/><stop offset="1" stop-color="#4caf6a" stop-opacity=".4"/></linearGradient>`;
+  const css = `.page{animation:page ${Math.max(28, Math.round(move / 22))}s ease-in-out infinite}@keyframes page{0%,8%{transform:none}50%,58%{transform:translateY(${n1(-move)}px)}100%{transform:none}}`;
+  const defs = `<clipPath id="v"><path d="M${fx} ${fy + bar}h${fw}v${fh - 6}a6 6 0 0 1-6 6h${12 - fw}a6 6 0 0 1-6-6z"/></clipPath>`;
   return doc({ w, h, title: `${c.name}: ${c.desc}`, css, defs, body: body.join('\n') });
 }
