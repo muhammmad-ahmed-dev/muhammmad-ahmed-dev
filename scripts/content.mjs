@@ -41,37 +41,37 @@ export const layers = [
 export const demos = [
   {
     draw: 'aletheia', repo: 'aletheia', url: 'https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA', title: 'Aletheia',
-    cmd: 'forensic workstation', right: 'Screen: output of a real run',
+    cmd: 'forensic workstation', right: 'Hashes and log: a real run',
     desc: 'A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte.',
     facts: [['7,124', 'lines of C / C++'], ['1.4x', 'faster verify'], ['3', 'xv6 syscalls'], ['3', 'developers']],
     notes: ['My part: evidence acquisition', 'C11, Qt 6, SQLite, Linux 6.12'],
   },
   {
-    draw: 'cerberus', repo: 'cerberus', title: 'Cerberus', cmd: 'vulnerability scanner', right: 'Screen: example scan',
+    draw: 'cerberus', repo: 'cerberus', title: 'Cerberus', cmd: 'vulnerability scanner', right: 'Shown: an example scan',
     desc: 'Scans a target you own: recon, ports, CVE lookup and web attacks, then writes the PDF report.',
     facts: [['18', 'scanner files'], ['5', 'scan profiles'], ['4', 'extra tools'], ['PDF', 'audit report']],
     notes: ['Python workers, Blazor UI', 'Only for authorized targets'],
   },
   {
-    draw: 'devscope', repo: 'DevScopeAI', title: 'DevScope AI', cmd: 'static analysis', right: 'Screen: example scan',
+    draw: 'devscope', repo: 'DevScopeAI', title: 'DevScope AI', cmd: 'static analysis', right: 'City: its own files, height is size',
     desc: 'Paste a GitHub repo. It clones it, reads the code and git history, and scores the health.',
     facts: [['13', 'analyzers'], ['12.8k', 'lines C# / Razor'], ['4', 'pipeline stages'], ['PDF', '+ CSV export']],
     notes: ['.NET 10, Blazor, Supabase', 'Secrets, taint, git forensics'],
   },
   {
-    draw: 'quantum', repo: 'Quantum_Vault', title: 'Quantum Vault', cmd: 'time capsules', right: 'Screen: example capsule',
+    draw: 'quantum', repo: 'Quantum_Vault', title: 'Quantum Vault', cmd: 'time capsules', right: 'Shown: an example capsule',
     desc: 'Digital time capsules: seal a message today and it only opens on the date you picked.',
     facts: [['42', 'API routes'], ['5', 'capsule types'], ['1,024', 'shots per circuit'], ['live', 'chat']],
     notes: ['FastAPI, MongoDB, Redis', 'Circuits run on Qiskit'],
   },
   {
-    draw: 'pathfinding', repo: 'pathfinding-game', title: 'Pathfinding', cmd: 'A* vs BFS vs DFS', right: 'Screen: real searches, same map',
+    draw: 'pathfinding', repo: 'pathfinding-game', title: 'Pathfinding', cmd: 'A* vs BFS vs DFS', right: 'Real searches, same map',
     desc: 'Draw walls, pick a start and an end, then watch each algorithm hunt for the way through.',
     facts: [['2,588', 'lines of C++'], ['4', 'searches'], ['3', 'maze generators'], ['60x40', 'grid']],
     notes: ['C++, SFML, quadtree', 'Semester project'],
   },
   {
-    draw: 'eduverse', repo: 'Edu-Verse', title: 'EduVerse', cmd: 'flutter run', right: 'Screen: example data',
+    draw: 'eduverse', repo: 'Edu-Verse', title: 'EduVerse', cmd: 'flutter run', right: 'Shown: example data',
     desc: 'One campus app for everyone: timetable, lost & found, marketplace, placements, AI planner.',
     facts: [['33k', 'lines of Dart'], ['4', 'user roles'], ['8', 'home modules'], ['push', 'notifications']],
     notes: ['Flutter, Firebase, GetX', 'Semester project'],

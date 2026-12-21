@@ -7,7 +7,7 @@ text{font-family:HG,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#ec
 .m text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none}
 .b{font-weight:700}.sb{font-weight:600}.x{font-weight:800}
 .dim{fill:#b0afab}.mute{fill:#85847f}.red{fill:#ff3b47}
-
+.go{animation:go 2.4s cubic-bezier(.5,0,.1,1) infinite}@keyframes go{0%,55%,100%{transform:none}75%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs><clipPath id="card"><rect width="264" height="66" rx="10"/></clipPath></defs>
@@ -15,7 +15,7 @@ text{font-family:HG,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#ec
 <rect x="18" y="21" width="24" height="24" rx="4" fill="#ecebe8"/><text x="30" y="38.5" text-anchor="middle" font-size="15" class="x" style="fill:#0a0a0c">in</text>
 <text x="56" y="31" font-size="16" class="b">LinkedIn</text>
 <text x="56" y="49" font-size="13" class="dim">/in/muhammadahmed6</text>
-<path d="M228 33h14m-5-5l5 5l-5 5" fill="none" stroke="#ff3b47" stroke-width="2"/>
+<path d="M228 33h14m-5-5l5 5l-5 5" fill="none" stroke="#ff3b47" stroke-width="2" class="go"/>
 </g>
 <rect x=".5" y=".5" width="263" height="65" rx="9.5" fill="none" stroke="#26262c"/>
 </svg>

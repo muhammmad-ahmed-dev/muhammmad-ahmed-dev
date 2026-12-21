@@ -9,6 +9,9 @@ python scripts/tools/segment.py photo.jpg mask.png                      # GrabCu
 python scripts/tools/engrave.py photo.jpg mask.png scripts/data/portrait.json
 ```
 
-Each row is stored twice, facing the camera and turned a few degrees. The card moves between the two.
+Every line sits exactly where the photo has it. The card slides lines in and scans over them, but never bends them.
 
 `scripts/data/layers.json` holds short excerpts copied from the repos named in `content.layers`.
+
+`scripts/data/devscope-files.json` is the city of the DevScope AI card: bytes per C# and Razor file, by folder,
+taken from the repo's file tree.

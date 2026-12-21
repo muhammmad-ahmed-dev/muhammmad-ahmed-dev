@@ -11,7 +11,7 @@ export function linkCard({ link, data, icons }) {
     mark,
     `<text x="56" y="31" font-size="16" class="b">${esc(link.label)}</text>`,
     `<text x="56" y="49" font-size="13" class="dim">${esc(handle)}</text>`,
-    `<path d="M228 33h14m-5-5l5 5l-5 5" fill="none" stroke="${T.red}" stroke-width="2"/>`,
+    `<path d="M228 33h14m-5-5l5 5l-5 5" fill="none" stroke="${T.red}" stroke-width="2" class="go"/>`,
   ];
-  return doc({ w, h, title: `${link.label}: ${handle}`, body: body.join('\n') });
+  return doc({ w, h, title: `${link.label}: ${handle}`, css: '.go{animation:go 2.4s cubic-bezier(.5,0,.1,1) infinite}@keyframes go{0%,55%,100%{transform:none}75%{transform:translateX(7px)}}', body: body.join('\n') });
 }

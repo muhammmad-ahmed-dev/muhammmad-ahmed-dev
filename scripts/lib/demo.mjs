@@ -1,7 +1,7 @@
-// Frame for the "running" project cards: a looping screen on the left, facts on the right.
-import { doc, esc, wrap, panel, n1, T } from './svg.mjs';
+// Text, rects and a looping timeline for things that switch on and off, such as typing.
+import { esc, n1 } from './svg.mjs';
 
-export const SX = 24, SY = 24, SW = 515, SH = 296;
+export const SX = 24, SY = 24, SW = 515;
 
 export const txt = (x, y, s, fill = '#d6d6dd', size = 10.4, extra = '') =>
   `<text xml:space="preserve" x="${n1(x)}" y="${n1(y)}" font-size="${size}" style="fill:${fill}" ${extra}>${esc(s)}</text>`;
@@ -39,40 +39,4 @@ export function stage(loop) {
     return box(x, y, w, h, fill, `class="${id}" style="transform-origin:${n1(x)}px 0"`);
   };
   return { css, during, typed, grow, rule, pct, loop };
-}
-
-const common = `@media (prefers-reduced-motion:reduce){.gone{display:none}}`;
-
-export function demoCard({ s, st, screen, bg = '#000' }) {
-  const H = SY + SH + 24;
-  const RX = SX + SW + 24;
-  const body = [
-    `<g class="m">${box(SX, SY, SW, SH, bg, 'rx="6"')}<g clip-path="url(#crt)">${screen}</g></g>`,
-    `<rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" rx="6" fill="none" stroke="${T.line}"/>`,
-    panel({ x: RX, y: SY, w: 840 - 24 - RX, h: SH, ...s, foot: s.right }),
-  ];
-  return doc({
-    h: H, title: `${s.title}: ${s.desc}`,
-    css: [common, ...st.css].join('\n'),
-    defs: `<clipPath id="crt"><rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" rx="6"/></clipPath>`,
-    body: body.join('\n'),
-  });
-}
-
-// half-width version: the screen sits on top, 372x190 at (20,52)
-export function miniCard({ s, st, screen, bg = '#000' }) {
-  const H = 322;
-  const body = [
-    `<g transform="translate(0 -32)"><g class="m">${box(20, 52, 372, 190, bg, 'rx="6"')}<g clip-path="url(#crt)">${screen}</g></g>`,
-    `<rect x="20" y="52" width="372" height="190" rx="6" fill="none" stroke="${T.line}"/></g>`,
-    `<text x="20" y="243" font-size="21" class="x" letter-spacing="-.3">${esc(s.title)}</text>`,
-    ...wrap(s.desc, 372, 14, 2).map((l, i) => `<text x="20" y="${267 + i * 18}" class="dim">${esc(l)}</text>`),
-    `<text x="20" y="306" font-size="12.5" class="mute">${esc(s.tags)}</text>`,
-  ];
-  return doc({
-    w: 412, h: H, title: `${s.title}: ${s.desc}`,
-    css: [common, ...st.css].join('\n'),
-    defs: `<clipPath id="crt"><rect x="20" y="52" width="372" height="190" rx="6"/></clipPath>`,
-    body: body.join('\n'),
-  });
 }

@@ -1,6 +1,7 @@
 # photo + mask -> scripts/data/portrait.json: engraved lines whose thickness follows the light.
 #   python engrave.py photo.jpg mask.png portrait.json
-# The crop, head centre, neck and lip positions are tuned for the current 460px profile photo.
+# Every line sits exactly where the photo has it: the face is never turned, bent or morphed.
+# The crop, hair outline and lip positions are tuned for the current 460px profile photo.
 import json, os, sys
 import cv2, numpy as np
 CX, CY, CW, CH = 75, 40, 305, 225      # crop in the 460px photo
@@ -46,15 +47,6 @@ lum = .5 * r + .5 * L
 shirt = curve(bl(lum, 2) + 2.2 * (bl(lum, 2) - bl(lum, 22)), [(0, .05), (.15, .10), (.35, .30), (.5, .52), (.62, .72), (.8, .95), (1, 1)])
 def samp(a, x, y):
     return cv2.remap(a.astype(np.float32), (x * K).astype(np.float32), (y * K).astype(np.float32), cv2.INTER_LINEAR)[0]
-# depth, for a small head turn: a soft dome for the head, a flatter one for the body
-def depth(sx, sy):
-    hx, hy = (sx - 236) / 80, (sy - 128) / 104
-    head = np.clip(1 - hx ** 2 - hy ** 2, 0, None)
-    head = 78 * head ** .9 + 15 * np.exp(-(((sx - 192) / 15) ** 2 + ((sy - 150) / 15) ** 2)) + 6 * np.exp(-(((sx - 205) / 16) ** 2 + ((sy - 196) / 16) ** 2))
-    k = np.clip((226 - sy) / 26, 0, 1); k = k * k * (3 - 2 * k)
-    body = 26 * np.clip(1 - ((sx - 232) / 150) ** 2, 0, None)
-    return head * k + body * (1 - k)
-A0, A1 = np.radians(-3.0), np.radians(9.5)
 W, H = CW * S, CH * S
 xs = np.arange(0, W + .1, 1.0)
 def rdp(cols, tol):
@@ -81,19 +73,18 @@ while y <= H + 3:
     lift = 7.0 * u * np.clip((196 - (CY + y / S)) / 60 + .3, -1, 1)
     yl = y - lift; sy = CY + yl / S
     sk, sh, rd, mk = (samp(a, sx[None], sy[None]) for a in (skin, shirt, red, m))
-    z = depth(sx, sy); X = [xs + S * (z * np.sin(a) - (sx - 236) * (1 - np.cos(a)) * (z / 80)) for a in (A0, A1)]
     rec = {'y': round(float(y), 1)}
     for k, t in (('w', PITCH * .80 * sk * mk * (1 - rd)), ('r', PITCH * (.05 + .80 * sh) * mk * rd)):
-        on = t > .13; A = B = ''; i = 0
+        on = t > .13; A = ''; i = 0
         while i < len(xs):
             if not on[i]: i += 1; continue
             j = i
             while j + 1 < len(xs) and on[j + 1]: j += 1
             if j - i >= 2:
-                idx = [i + q for q in rdp([t[i:j + 1], yl[i:j + 1], (X[1] - X[0])[i:j + 1]], [.17, .3, .5])]
-                npts += len(idx) * 2; A += path(idx, X[0], yl, t); B += path(idx, X[1], yl, t)
+                idx = [i + q for q in rdp([t[i:j + 1], yl[i:j + 1]], [.17, .3])]
+                npts += len(idx) * 2; A += path(idx, xs, yl, t)
             i = j + 1
-        if A: rec[k] = [A, B]
+        if A: rec[k] = A
     if len(rec) > 1: rows.append(rec)
     y += PITCH
 # strokes along the hair, wide where it shines; they taper at both ends
@@ -125,17 +116,14 @@ for sx0, sy0 in seeds:
     c2 = (q - [CX, CY]) * S
     for w in c2: cv2.circle(taken, (int(w[0]), int(w[1])), 2, 1, -1)
     g2 = np.gradient(c2, axis=0); nn = np.stack([-g2[:, 1], g2[:, 0]], 1); nn /= np.linalg.norm(nn, axis=1)[:, None] + 1e-6
-    zz = depth(q[:, 0], q[:, 1]); idx = rdp([c2[:, 0], c2[:, 1], wd], [.45, .45, .25]); two = []
-    for a in (A0, A1):
-        X2 = c2[:, 0] + S * (zz * np.sin(a) - (q[:, 0] - 236) * (1 - np.cos(a)) * (zz / 80))
-        P = [(X2[i] + nn[i, 0] * wd[i] / 2, c2[i, 1] + nn[i, 1] * wd[i] / 2) for i in idx] + [(X2[i] - nn[i, 0] * wd[i] / 2, c2[i, 1] - nn[i, 1] * wd[i] / 2) for i in idx[::-1]]
-        I = [(round(u * QX), round(v * QY)) for u, v in P]; s = f'M{I[0][0]} {I[0][1]}l'; first = True
-        for (e, f0), (g0, h0) in zip(I, I[1:]):
-            for v in (g0 - e, h0 - f0): s += ('' if first or v < 0 else ' ') + str(v); first = False
-        two.append(s + 'z')
-    hair_rows.append((c2[:, 1].min(), two)); npts += len(idx) * 2
+    idx = rdp([c2[:, 0], c2[:, 1], wd], [.45, .45, .25])
+    P = [(c2[i, 0] + nn[i, 0] * wd[i] / 2, c2[i, 1] + nn[i, 1] * wd[i] / 2) for i in idx] + [(c2[i, 0] - nn[i, 0] * wd[i] / 2, c2[i, 1] - nn[i, 1] * wd[i] / 2) for i in idx[::-1]]
+    I = [(round(u * QX), round(v * QY)) for u, v in P]; s = f'M{I[0][0]} {I[0][1]}l'; first = True
+    for (e, f0), (g0, h0) in zip(I, I[1:]):
+        for v in (g0 - e, h0 - f0): s += ('' if first or v < 0 else ' ') + str(v); first = False
+    hair_rows.append((c2[:, 1].min(), s + 'z')); npts += len(idx) * 2
 hair_rows.sort(key=lambda r: r[0]); bands = {}
-for y0, two in hair_rows: b = bands.setdefault(int(y0 // 12), ['', '']); b[0] += two[0]; b[1] += two[1]
+for y0, s in hair_rows: bands[int(y0 // 12)] = bands.get(int(y0 // 12), '') + s
 hair = [{'y': k * 12, 'd': v} for k, v in sorted(bands.items())]
 print(len(hair_rows), 'hair strokes')
 # the outline that hides whatever stands behind the head

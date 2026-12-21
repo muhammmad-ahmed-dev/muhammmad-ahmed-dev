@@ -1,6 +1,8 @@
 // nanoos: an 80x25 text-mode screen that boots, runs `help`, then plays snake.
+// The monitor stands on the four parts of the OS; the one at work slides out and turns red.
 // Strings and layout follow the OS itself (Apps/shell.asm); only the timing is mine.
-import { doc, esc, panel, n1, T } from '../lib/svg.mjs';
+import { esc, n1, T } from '../lib/svg.mjs';
+import { space, clock, scene, enter, move, HOT } from '../lib/iso.mjs';
 import { pixelText } from '../lib/pixelfont.mjs';
 
 const VGA = { green: '#55ff55', cyan: '#55ffff', red: '#ff5555', yellow: '#ffff55', grey: '#aaaaaa', white: '#ffffff' };
@@ -109,15 +111,24 @@ export function nanoos({ content }) {
       during(eat2, G1, vt(1, 2, 'Score: 2', 'red') + cell(50, 13, VGA.red)) +
       [0, 1, 2, 3, 4].map(seg).join('') + during(eat1, G1, seg(5)) + during(eat2, G1, seg(6)));
 
-  const FW = n1(SW + 16), FH = n1(SH + 16), H = Math.round(FH + 48), RX = X + FW + 24;
-  const body = [
-    `<g class="m"><rect x="${X}" y="${Y}" width="${FW}" height="${FH}" rx="6" fill="#000"/>`,
-    `<g clip-path="url(#crt)">${chrome}<g class="st">${boot}${shell}</g><g>${game}</g></g></g>`,
-    `<rect x="${X}" y="${Y}" width="${FW}" height="${FH}" rx="6" fill="none" stroke="${T.line}"/>`,
-    panel({ x: RX, y: Y, w: 816 - RX, h: FH, ...s }),
-  ];
+  const FW = n1(SW + 16), FH = n1(SH + 16);
+  // the parts, bottom first, and when each one is at work: that one slides out
+  const g = space(54, 452), k = clock(LOOP), M = 0.74, PW = 432, PD = 118, PH = 23, GAP = 31;
+  const parts = [['Boot sector', '512 bytes', 0.1, 1.7], ['Kernel', '32-bit protected mode', 1.7, 4.4], ['Shell', '45 commands', 4.6, 11], ['Apps', 'snake, paint, morse, files', 11.2, LOOP - 0.4]];
+  const plinth = parts.map(([name, what, from, to], i) => {
+    const z = i * GAP, out = move(-30);
+    const c = k.key([[0, 'transform:none'], [from, `transform:none;${k.EASE}`], [from + 0.5, `transform:${out}`], [to, `transform:${out};${k.EASE}`], [Math.min(to + 0.4, LOOP), 'transform:none'], [LOOP, 'transform:none']]);
+    const f = k.key([[0, 'opacity:0'], [from, 'opacity:0'], [from + 0.3, 'opacity:1'], [to, 'opacity:1'], [Math.min(to + 0.3, LOOP), 'opacity:0'], [LOOP, 'opacity:0']]);
+    const label = (fill) => `<g transform="${g.wall(0, PD, z + PH)}"><text x="14" y="16.5" font-size="13.5" class="b" style="fill:${fill}">${esc(name)}</text><text x="${PW - 14}" y="16.5" text-anchor="end" font-size="12.5" style="fill:${fill}">${esc(what)}</text></g>`;
+    return enter(0.05 + i * 0.16, `<g class="${c}">${g.box(0, 0, z, PW, PD, PH)}${label(T.dim)}<g class="${f} gone">${g.box(0, 0, z, PW, PD, PH, HOT)}${label('#fff')}</g></g>`);
+  });
+  const top = parts.length * GAP - (GAP - PH), mw = FW * M, mh = FH * M, mz = top + mh + 5;
+  const monitor = enter(0.75,
+    g.box(20, 14, top, mw + 10, 14, mh + 10, { top: '#3a3a42', front: '#0d0d10', side: '#26262c', line: '#4a4a53' }) +
+      `<g transform="${g.wall(25, 28, mz)} scale(${M}) translate(${-X} ${-Y})"><g class="m"><rect x="${X}" y="${Y}" width="${FW}" height="${FH}" fill="#000"/>` +
+      `<g clip-path="url(#crt)">${chrome}<g class="st">${boot}${shell}</g><g>${game}</g></g></g></g>`);
   // without animation only the last scene (snake) should show
   css.push(`@media (prefers-reduced-motion:reduce){.st,.gone{display:none}}`);
-  const defs = `<clipPath id="crt"><rect x="${X}" y="${Y}" width="${FW}" height="${FH}" rx="6"/></clipPath>`;
-  return doc({ h: H, title: `${s.title}: ${s.desc}`, css: css.join('\n'), defs, body: body.join('\n') });
+  const defs = `<clipPath id="crt"><rect x="${X}" y="${Y}" width="${FW}" height="${FH}"/></clipPath>`;
+  return scene({ s, h: 516, css: [...css, ...k.css], defs, art: plinth.join('') + monitor, tx: 560, dw: 256 });
 }

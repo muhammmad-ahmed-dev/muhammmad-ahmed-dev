@@ -2,8 +2,8 @@
 // A signal leaves the browser, drops through every sheet and comes back up.
 import { readFileSync } from 'node:fs';
 import { doc, esc, n1, T } from '../lib/svg.mjs';
+import { U, V, still } from '../lib/iso.mjs';
 
-const U = [0.9, -0.22], V = [0.52, 0.36]; // how a flat sheet's x and y land on the card
 const SW = 400, SD = 240, GAP = 73, E = 24, F = 114;
 const HIT = [330, 205];
 const LOOP = 15;
@@ -27,18 +27,21 @@ export function layers({ content }) {
   };
   for (let i = last; i >= 0; i--) {
     const s = L[i];
-    const [ax, ay] = at(i, 0, SD), [bx, by] = at(i, SW, SD), [cx, cy] = at(i, SW, 0);
+    const [ax, ay] = at(i, 0, SD), [bx, by] = at(i, SW, SD), [zx, zy] = at(i, 0, 0);
     css.push(`.f${i}{opacity:0;animation:f${i} ${LOOP}s linear infinite}@keyframes f${i}{${flash(i)}}`);
     const face = s.code
       ? `<rect width="${SW}" height="${SD}" fill="#131317"/><g class="m">` +
         [s.file, ...code[s.code]].slice(0, 15).map((l, k) => `<text xml:space="preserve" x="16" y="${22 + k * 15.2}" font-size="11" class="${k ? (/^\s*(\/\/|;)/.test(l) ? 'mute' : 'dim') : 'b'}">${esc(l.length > 58 ? `${l.slice(0, 57)}…` : l)}</text>`).join('') + '</g>'
       : `<image href="data:image/webp;base64,${shot}" width="${SW}" height="${SD}" preserveAspectRatio="xMidYMin slice"/>`;
     // edge, face, and the glow when the signal lands
+    // the sheet falls into place once, and gives a little every time the signal lands
+    css.push(`.d${i}{animation:d${i} ${LOOP}s linear infinite}@keyframes d${i}{0%{transform:none}${[...new Set([down(i), up(i)])].map((a) => `${pc(a - 0.02)}%{transform:none}${pc(a + 0.14)}%{transform:translateY(7px)}${pc(a + 0.7)}%{transform:none}`).join('')}100%{transform:none}}`);
     out.push(
-      `<path d="M${ax} ${ay}L${bx} ${by}L${cx} ${cy}v5L${bx} ${by + 5}L${ax} ${ay + 5}Z" fill="${s.code ? '#2b2b32' : '#bdbcb8'}"/>`,
+      `<g class="drop" style="animation-delay:${(0.05 + (last - i) * 0.13).toFixed(2)}s"><g class="d${i}">`,
+      `<path d="M${zx} ${zy}L${ax} ${ay}L${bx} ${by}v5L${ax} ${ay + 5}L${zx} ${zy + 5}Z" fill="${s.code ? '#2b2b32' : '#bdbcb8'}"/>`,
       `<g transform="matrix(${U[0]} ${U[1]} ${V[0]} ${V[1]} ${E} ${F + i * GAP})">${face}<rect x=".5" y=".5" width="${SW - 1}" height="${SD - 1}" fill="none" stroke="${s.code ? '#34343c' : '#fff'}"/>` +
         `<g class="f${i}"><rect width="${SW}" height="${SD}" fill="none" stroke="${T.red}" stroke-width="2.5"/><circle cx="${HIT[0]}" cy="${HIT[1]}" r="15" fill="none" stroke="${T.red}" stroke-width="2.5"/></g>` +
-        `<circle cx="${HIT[0]}" cy="${HIT[1]}" r="6" fill="${T.red}"/></g>`,
+        `<circle cx="${HIT[0]}" cy="${HIT[1]}" r="6" fill="${T.red}"/></g></g></g>`,
     );
     const [, hy] = at(i, ...HIT);
     out.push(wire(i - 1, i ? at(i - 1, ...HIT)[1] : 0, hy));
@@ -50,5 +53,5 @@ export function layers({ content }) {
     );
   }
   const H = Math.round(at(last, 0, SD)[1] + 34);
-  return doc({ h: H, title: `The stack, from the browser down to assembly: ${L.map((l) => `${l.name} (${l.tools.join(' ')})`).join(', ')}`, css: css.join('\n'), body: out.join('\n') });
+  return doc({ h: H, title: `The stack, from the browser down to assembly: ${L.map((l) => `${l.name} (${l.tools.join(' ')})`).join(', ')}`, css: [still, ...css].join('\n'), body: out.join('\n') });
 }

@@ -74,25 +74,6 @@ export function wrap(s, width, size = 14, lines = 4, weight = 400) {
   return out;
 }
 
-// the words beside every project screen: title, one sentence, four numbers, two notes
-export function panel({ x, y, w, h, title, desc, facts, notes, foot }) {
-  const out = [`<text x="${x - 1}" y="${y + 23}" font-size="30" class="x" letter-spacing="-.6">${esc(title)}</text>`];
-  let cy = y + 53;
-  for (const l of wrap(desc, w, 14.5, 4)) { out.push(`<text x="${x}" y="${cy}" font-size="14.5" class="dim">${esc(l)}</text>`); cy += 20; }
-  const col = (w + 16) / 2, end = y + h, foots = notes.length + (foot ? 1 : 0);
-  const fy = Math.max(cy + 2, end - foots * 18 - 104);
-  facts.forEach(([num, what], i) => {
-    const fx = n1(x + (i % 2) * col), ty = fy + Math.floor(i / 2) * 48;
-    out.push(
-      `<text x="${fx}" y="${n1(ty + 19)}" font-size="21" class="b">${esc(num)}</text>`,
-      `<text x="${fx}" y="${n1(ty + 35)}" font-size="12.5" class="mute">${esc(what)}</text>`,
-    );
-  });
-  notes.forEach((l, i) => out.push(`<text x="${x}" y="${n1(end - 1 - (foots - 1 - i) * 18)}" font-size="13" class="dim">${esc(l)}</text>`));
-  if (foot) out.push(`<text x="${x}" y="${end - 1}" font-size="12.5" class="mute">${esc(foot)}</text>`);
-  return out.join('\n');
-}
-
 // JetBrains Mono advance width is 0.6em
 export const monoWidth = (s, size) => [...String(s)].length * size * 0.6;
 

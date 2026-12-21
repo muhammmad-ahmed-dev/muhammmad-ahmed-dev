@@ -6,6 +6,12 @@
 
 I build websites and apps for clients. To learn how computers really work, I also write the low-level parts: an operating system in assembly, a disk forensics tool, a vulnerability scanner. I study computer science at Air University.
 
+### From the browser down to assembly
+
+<p align="center">
+  <img src="assets/layers.svg" width="100%" align="top" alt="My stack: The browser (Client sites, Tailwind, Shopify), TypeScript (React, Next.js, Node.js, NestJS, Supabase, Postgres), Dart (Flutter, Firebase), C# and Python (.NET, Blazor, FastAPI), C++ (Linux, Qt, SFML), x86 assembly (NASM, MASM, no libraries)" />
+</p>
+
 ### Client work
 
 <p align="center">
@@ -55,12 +61,6 @@ I build websites and apps for clients. To learn how computers really work, I als
 
 <p align="center">
   <a href="https://github.com/muhammmad-ahmed-dev/elevate-ui"><img src="assets/workshop.svg" width="100%" align="top" alt="In progress: elevate-ui. AI agents write UIs that work but look off. Elevate renders the page, critiques it and checks every fix." /></a>
-</p>
-
-### From the browser down to assembly
-
-<p align="center">
-  <img src="assets/layers.svg" width="100%" align="top" alt="My stack: The browser (Client sites, Tailwind, Shopify), TypeScript (React, Next.js, Node.js, NestJS, Supabase, Postgres), Dart (Flutter, Firebase), C# and Python (.NET, Blazor, FastAPI), C++ (Linux, Qt, SFML), x86 assembly (NASM, MASM, no libraries)" />
 </p>
 
 ### The last year
