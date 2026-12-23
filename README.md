@@ -66,7 +66,7 @@ I build websites and apps for clients. To learn how computers really work, I als
 ### The last year
 
 <p align="center">
-  <img src="assets/year.svg" width="100%" align="top" alt="156 contributions in the last year, the hours I commit and the languages I use" />
+  <img src="assets/year.svg" width="100%" align="top" alt="158 contributions in the last year, the hours I commit and the languages I use" />
 </p>
 
 <p align="center">
