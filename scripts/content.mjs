@@ -40,6 +40,13 @@ export const layers = [
 // Counts come from the repos: wc -l, files under module/ and Analyzers/, route decorators.
 export const demos = [
   {
+    draw: 'bayaan', repo: 'bayaan', url: 'https://github.com/ABDUL-HANNAN-code/pakistani-sign-language-translator', title: 'Bayaan AI',
+    cmd: 'sign language translator', right: 'Signs: HFAD, CC BY 4.0',
+    desc: 'Translates Pakistani Sign Language both ways. Signs on camera become English and Urdu, typed words become signs.',
+    facts: [['788', 'signs'], ['90.6%', 'right first guess'], ['3', 'takes teach a new sign'], ['no GPU', 'a normal laptop']],
+    notes: ['My part: all the development', 'Networks trained by the rest of the team', 'Python, FastAPI, MediaPipe, three.js'],
+  },
+  {
     draw: 'aletheia', repo: 'aletheia', url: 'https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA', title: 'Aletheia',
     cmd: 'forensic workstation', right: 'Hashes and log: a real run',
     desc: 'A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte.',
@@ -133,7 +140,8 @@ export const workshop = {
   phases: [['Foundation', true], ['Analysis and synthesis', true], ['Mutation and safety loop', false], ['Reporting and MCP', false]],
 };
 
-// journey card: a repo's creation date comes from GitHub, the tag is what it was built with
+// journey card: a repo's creation date comes from GitHub, the tag is what it was built with.
+// A repo of somebody else needs its `date` here.
 export const journey = [
   { repo: 'portfolio-website2', as: 'First site', tag: 'HTML' },
   { repo: 'pathfinding-game', as: 'Pathfinding', tag: 'C++' },
@@ -144,6 +152,7 @@ export const journey = [
   { repo: 'ratekaropk', as: 'RateKaro', tag: 'Next.js' },
   { repo: 'MasmGen-LabMaster', as: 'MasmGen', tag: 'C#' },
   { repo: 'elevate-ui', as: 'elevate-ui', tag: 'TypeScript' },
+  { date: '2026-12-16', as: 'Bayaan AI', tag: 'FastAPI' },
 ];
 
 export const timezone = { offset: 5, name: 'PKT' };

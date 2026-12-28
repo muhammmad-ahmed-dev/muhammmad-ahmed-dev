@@ -5,6 +5,8 @@ import { doc, esc, wrap, rng, monoWidth, n1, T } from '../lib/svg.mjs';
 import { U, space, clock, scene, enter, move, shift, still, shot, screen, deck, INK, PALE, HOT } from '../lib/iso.mjs';
 import { SX, SY, SW, txt, box, stage } from '../lib/demo.mjs';
 
+export { bayaan } from './bayaan.mjs';
+
 const X = SX + 12, row = (r) => SY + 18 + r * 14;
 const GREEN = '#5fe08a', RED = '#ff5c66', GREY = '#85858f', CYAN = '#6fd3ff', AMBER = '#f5b942';
 const BOLD = 'class="b"', END = 'text-anchor="end"', MID = 'text-anchor="middle"';

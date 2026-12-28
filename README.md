@@ -31,6 +31,10 @@ I build websites and apps for clients. To learn how computers really work, I als
 </p>
 
 <p align="center">
+  <a href="https://github.com/ABDUL-HANNAN-code/pakistani-sign-language-translator"><img src="assets/demo-bayaan.svg" width="100%" align="top" alt="Bayaan AI: Translates Pakistani Sign Language both ways. Signs on camera become English and Urdu, typed words become signs." /></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA"><img src="assets/demo-aletheia.svg" width="100%" align="top" alt="Aletheia: A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte." /></a>
 </p>
 
@@ -70,7 +74,7 @@ I build websites and apps for clients. To learn how computers really work, I als
 </p>
 
 <p align="center">
-  <img src="assets/journey.svg" width="100%" align="top" alt="Projects in order: First site, Pathfinding, EduVerse, Cerberus, DevScope AI, NanoOS, RateKaro, MasmGen, elevate-ui" />
+  <img src="assets/journey.svg" width="100%" align="top" alt="Projects in order: First site, Pathfinding, EduVerse, Cerberus, DevScope AI, NanoOS, RateKaro, MasmGen, elevate-ui, Bayaan AI" />
 </p>
 
 <p align="center">

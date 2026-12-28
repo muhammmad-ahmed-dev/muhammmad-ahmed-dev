@@ -4,12 +4,12 @@ import { space, clock, enter, shift, still, INK, PALE, HOT } from '../lib/iso.mj
 
 export function journey({ data, content }) {
   const made = new Map(data.repos.map((r) => [r.name, r.createdAt]));
-  const stops = content.journey.filter((j) => made.get(j.repo)).map((j) => ({ ...j, date: made.get(j.repo) })).sort((a, b) => a.date.localeCompare(b.date));
+  const stops = content.journey.map((j) => ({ ...j, date: j.date || made.get(j.repo) })).filter((j) => j.date).sort((a, b) => a.date.localeCompare(b.date));
   // the last stop is whatever was pushed most recently
   const [repo, head] = Object.entries(data.heads).sort((a, b) => b[1].date.localeCompare(a[1].date))[0];
   stops.push({ as: content.log.find((l) => l.repo === repo).as, tag: 'Latest push', date: head.date });
 
-  const N = stops.length, SP = 690 / (N - 0.2), W = SP - 1, D = 84, RISE = 17, H = 470, L = 3 + N * 1.15, g = space(66, 402), k = clock(L);
+  const N = stops.length, SP = 690 / (N - 0.2), W = SP - 1, D = 84, RISE = 17, H = 470, L = 3 + N * 1.15, g = space(78, 402), k = clock(L);
   const top = (i) => 16 + i * RISE, t = (i) => 0.5 + i * 1.05, end = L - 0.7;
   const steps = stops.map((s, i) => {
     const x = i * SP, [lx, ly] = g.P(x + W * 0.62, 0, top(i) + 26), now = i === N - 1;
