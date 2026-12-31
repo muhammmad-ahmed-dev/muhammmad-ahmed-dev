@@ -16,7 +16,7 @@ export const intro = 'I build websites and apps for clients. To learn how comput
 // repos to read commits from: hours for the activity card, latest push for the journey card
 export const log = [
   { repo: 'Cipher_Hall', as: 'CipherHall' },
-  { repo: 'elevate-ui', as: 'elevate-ui' },
+  { repo: 'elevate-ui', as: 'Elevate UI' },
   { repo: 'cerberus', as: 'Cerberus' },
   { repo: 'MasmGen-LabMaster', as: 'MasmGen' },
   { repo: 'NanoOS-v3', as: 'NanoOS' },
@@ -45,6 +45,18 @@ export const demos = [
     desc: 'Translates Pakistani Sign Language both ways. Signs on camera become English and Urdu, typed words become signs.',
     facts: [['788', 'signs'], ['90.6%', 'right first guess'], ['3', 'takes teach a new sign'], ['no GPU', 'a normal laptop']],
     notes: ['My part: all the development', 'Networks trained by the rest of the team', 'Python, FastAPI, MediaPipe, three.js'],
+  },
+  {
+    draw: 'elevate', repo: 'elevate-ui', title: 'Elevate UI', cmd: 'design skill', right: 'Both pages are samples from the repo',
+    desc: 'A design skill for coding agents. It opens the page in a real browser, finds what is broken and says how to fix it.',
+    facts: [['61', 'own rules'], ['795', 'tests'], ['0', 'API keys']],
+    notes: ['TypeScript, MCP, own browser driver', 'Your agent brings the model'],
+    typed: ['elevate audit slop.html', 'elevate audit borehole/index.html'], page: 'A test page, bad on purpose', fine: 'Nothing measurable is wrong.',
+    // number in the report, its words, how far it comes out of the page, where the number sits
+    faults: [
+      [6, '8 stock phrases', 44], [4, 'Text at 1.98:1 contrast', 62], [10, 'A link goes nowhere', 40], [18, 'A heading jumps from h1 to h4', 46],
+      [1, 'The page scrolls sideways', 24], [2, 'An image does not load', 34, 'right'], [9, 'Placeholder text left in', 48, 'right'], [11, 'A field has no label', 64, 'right'],
+    ],
   },
   {
     draw: 'aletheia', repo: 'aletheia', url: 'https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA', title: 'Aletheia',
@@ -132,14 +144,6 @@ export const nanoos = {
   notes: ['My part: the shell and the apps', 'Kernel and graphics by Hannan'],
 };
 
-// in-progress card: phases as listed in the repo's README
-export const workshop = {
-  repo: 'elevate-ui', title: 'elevate-ui',
-  desc: 'AI agents write UIs that work but look off. Elevate renders the page, critiques it and checks every fix.',
-  steps: ['Render', 'Inspect', 'Critique', 'Patch', 'Verify', 'Rollback'],
-  phases: [['Foundation', true], ['Analysis and synthesis', true], ['Mutation and safety loop', false], ['Reporting and MCP', false]],
-};
-
 // journey card: a repo's creation date comes from GitHub, the tag is what it was built with.
 // A repo of somebody else needs its `date` here.
 export const journey = [
@@ -151,7 +155,7 @@ export const journey = [
   { repo: 'NanoOS-v3', as: 'NanoOS', tag: 'x86' },
   { repo: 'ratekaropk', as: 'RateKaro', tag: 'Next.js' },
   { repo: 'MasmGen-LabMaster', as: 'MasmGen', tag: 'C#' },
-  { repo: 'elevate-ui', as: 'elevate-ui', tag: 'TypeScript' },
+  { repo: 'elevate-ui', as: 'Elevate UI', tag: 'TypeScript' },
   { date: '2026-12-16', as: 'Bayaan AI', tag: 'FastAPI' },
 ];
 

@@ -37,3 +37,17 @@ grammar returns for these four signs, one after the other.
 
 The signs were recorded by the Hamza Foundation Academy for the Deaf, Lahore (CC BY 4.0). The character is from
 Microsoft Rocketbox (MIT).
+
+# Elevate UI
+
+Everything on the card is measured. The film tool runs a real audit of the bad test page and of the example page in
+the repo, notes the number, place and score of every fault, and photographs the example page at three sizes with its
+drill at every metre:
+
+```sh
+node scripts/tools/elevate-film.mjs <folder of elevate-ui> <film folder>    # needs its dependencies and Chrome or Edge
+python scripts/tools/elevate-pack.py <film folder>                          # needs Pillow
+```
+
+This writes `elevate.json` and `elevate-*.webp`. The score that falls during the scan is Elevate's own formula over the
+faults found so far. Rules and tests are counted in the repo (`src/engine/rules.ts`, `npm test`).

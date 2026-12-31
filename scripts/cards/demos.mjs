@@ -6,6 +6,7 @@ import { U, space, clock, scene, enter, move, shift, still, shot, screen, deck, 
 import { SX, SY, SW, txt, box, stage } from '../lib/demo.mjs';
 
 export { bayaan } from './bayaan.mjs';
+export { elevate } from './elevate.mjs';
 
 const X = SX + 12, row = (r) => SY + 18 + r * 14;
 const GREEN = '#5fe08a', RED = '#ff5c66', GREY = '#85858f', CYAN = '#6fd3ff', AMBER = '#f5b942';

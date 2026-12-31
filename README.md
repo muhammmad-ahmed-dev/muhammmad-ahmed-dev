@@ -35,6 +35,10 @@ I build websites and apps for clients. To learn how computers really work, I als
 </p>
 
 <p align="center">
+  <a href="https://github.com/muhammmad-ahmed-dev/elevate-ui"><img src="assets/demo-elevate.svg" width="100%" align="top" alt="Elevate UI: A design skill for coding agents. It opens the page in a real browser, finds what is broken and says how to fix it." /></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/ABDUL-HANNAN-code/CS325L-A-2-ALETHEIA"><img src="assets/demo-aletheia.svg" width="100%" align="top" alt="Aletheia: A Linux forensic workstation. It images a disk, hash-links every step and catches a single changed byte." /></a>
 </p>
 
@@ -63,10 +67,6 @@ I build websites and apps for clients. To learn how computers really work, I als
   <a href="https://github.com/muhammmad-ahmed-dev/MasmGen-LabMaster"><img src="assets/demo-masmgen.svg" width="402" align="top" alt="MasmGen: Plain-English lab prompts in, ready-to-compile assembly files out." /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/muhammmad-ahmed-dev/elevate-ui"><img src="assets/workshop.svg" width="100%" align="top" alt="In progress: elevate-ui. AI agents write UIs that work but look off. Elevate renders the page, critiques it and checks every fix." /></a>
-</p>
-
 ### The last year
 
 <p align="center">
@@ -74,7 +74,7 @@ I build websites and apps for clients. To learn how computers really work, I als
 </p>
 
 <p align="center">
-  <img src="assets/journey.svg" width="100%" align="top" alt="Projects in order: First site, Pathfinding, EduVerse, Cerberus, DevScope AI, NanoOS, RateKaro, MasmGen, elevate-ui, Bayaan AI" />
+  <img src="assets/journey.svg" width="100%" align="top" alt="Projects in order: First site, Pathfinding, EduVerse, Cerberus, DevScope AI, NanoOS, RateKaro, MasmGen, Elevate UI, Bayaan AI" />
 </p>
 
 <p align="center">
